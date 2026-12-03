@@ -12,3 +12,5 @@ and nothing is recorded until a person approves it.
 - Takes invoices two ways: an HTTP API with an `Idempotency-Key` header, and an n8n form where people paste text or attach a PDF.
 - A local Gemma 4 12B (llama.cpp, OpenAI-compatible API) pulls out the number, vendor, amount, currency and due date.
 - A check step looks for the number, amount and currency in the original text. If one is missing, the run stops as `needs_correction` and never reaches a reviewer.
+- The run then waits on an approval form behind a reviewer login. Only an approved run is written to `invoice_cases`, once per run.
+- A repeated request returns the run that already exists, and the same key with different text gets `409`.
