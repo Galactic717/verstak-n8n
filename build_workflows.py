@@ -450,6 +450,8 @@ def build_register(process_id):
                "Data tables have no unique key, so two requests with the same new key can both get past the lookup. "
                "Each one saves its row and reads the rows for that key again: the row with the lowest id wins. "
                "The losing request removes its own row and answers with the winner, so only one run is processed.\n\n"
+               "If processing cannot start, this workflow fails and the error log workflow removes the run row, "
+               "so a retry with the same key starts clean.", 5),
         node("When a channel registers a run", "n8n-nodes-base.executeWorkflowTrigger", 1.1, (0, 0), {
             "inputSource": "workflowInputs",
             "workflowInputs": {"values": [{"name": "channel", "type": "string"},
