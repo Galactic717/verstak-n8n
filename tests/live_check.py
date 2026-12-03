@@ -175,3 +175,11 @@ def check(area, name):
     return wrap
 
 
+UA = f"Рахунок № UA-{STAMP} від ТОВ \"Світлопарк\" за світильники на суму 18 450,00 грн. Оплатити до 15.12.2026."
+EN = f"Hi team, invoice #EN-{STAMP} from Northwind Analytics LLC. Total due: $1,250.50, due 17 Dec 2026."
+state = {}
+
+
+def main():
+    model_down = "--model-down" in sys.argv
+
