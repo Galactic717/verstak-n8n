@@ -195,6 +195,8 @@ def build_errors():
     ]
     c = {}
     link(c, "On any pipeline error", "Log the error")
+    link(c, "Log the error", "Did a run fail to start?")
+    link(c, "Did a run fail to start?", "Remove the run that did not start", 0)
     return workflow(NAMES["errors"], nodes, c)
 
 
