@@ -28,6 +28,8 @@ and nothing is recorded until a person approves it.
 | Workflow | Nodes | What it is for |
 | --- | ---: | --- |
 | [Invoice API](workflows/api.json) | 13 | `POST /webhook/invoice-intake`, `GET /webhook/invoice-runs?run_id=...`, `GET /webhook/review-inbox` |
+| [Invoice form](workflows/form.json) | 10 | Form with a text field and a PDF upload, PDF text extraction, result pages |
+| [Register run](workflows/register.json) | 14 | Shared sub-workflow: SHA-256 of the text, idempotency, new / repeat / conflict, race handling |
 | [Processing](workflows/process.json) | 14 | LLM extraction, check against the source, approval form, write the case |
 | [Error log](workflows/errors.json) | 2 | Error Trigger that saves failures to the `pipeline_errors` table |
 
