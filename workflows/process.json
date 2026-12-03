@@ -109,43 +109,10 @@
       ],
       "parameters": {
         "text": "={{ $('When intake starts a run').first().json.source_text }}",
-        "schemaType": "fromAttributes",
-        "attributes": {
-          "attributes": [
-            {
-              "name": "document_number",
-              "type": "string",
-              "required": false,
-              "description": "Invoice or request number exactly as written, e.g. INV-2026-0412"
-            },
-            {
-              "name": "vendor",
-              "type": "string",
-              "required": false,
-              "description": "Company or person that issued the invoice"
-            },
-            {
-              "name": "amount",
-              "type": "number",
-              "required": false,
-              "description": "Total amount to pay as written in the text"
-            },
-            {
-              "name": "currency",
-              "type": "string",
-              "required": false,
-              "description": "Currency as ISO 4217 code: UAH, USD or EUR"
-            },
-            {
-              "name": "due_date",
-              "type": "string",
-              "required": false,
-              "description": "Payment due date exactly as written"
-            }
-          ]
-        },
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"document_number\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ],\n      \"description\": \"Invoice or request number exactly as written\"\n    },\n    \"vendor\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ],\n      \"description\": \"Company or person that issued the invoice\"\n    },\n    \"amount\": {\n      \"type\": [\n        \"number\",\n        \"null\"\n      ],\n      \"description\": \"Total amount to pay as written in the text\"\n    },\n    \"currency\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ],\n      \"description\": \"Currency as ISO 4217 code: UAH, USD or EUR\"\n    },\n    \"due_date\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ],\n      \"description\": \"Payment due date exactly as written\"\n    }\n  },\n  \"required\": [\n    \"document_number\",\n    \"vendor\",\n    \"amount\",\n    \"currency\",\n    \"due_date\"\n  ],\n  \"additionalProperties\": false\n}",
         "options": {
-          "systemPromptTemplate": "You read invoices and payment requests written in Ukrainian or English.\nCopy each value exactly as it is written in the text. Never calculate, translate or guess a value.\nIf a field is not in the text, leave it out."
+          "systemPromptTemplate": "You read invoices and payment requests written in Ukrainian or English.\nCopy each value exactly as it is written in the text. Never calculate, translate or guess a value.\nIf a value is not written in the text, use null for it. Never invent a value."
         }
       },
       "retryOnFail": true,
