@@ -306,3 +306,7 @@ def build_process():
             ]},
             "options": {"systemPromptTemplate": EXTRACT_PROMPT}},
             retryOnFail=True, maxTries=2, waitBetweenTries=3000, onError="continueErrorOutput"),
+        node("Gemma 4 12B (local)", "@n8n/n8n-nodes-langchain.lmChatOpenAi", 1.3, (440, 220), {
+            "model": {"__rl": True, "value": MODEL, "mode": "id"},
+            "responsesApiEnabled": False,
+            "options": {"temperature": 0, "timeout": 120000, "maxRetries": 1,
