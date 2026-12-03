@@ -40,3 +40,7 @@ def main():
         if key != "-":
             headers["Idempotency-Key"] = key
         print(*call("POST", f"{BASE}/webhook/invoice-intake", json.dumps({"text": text}).encode(), headers))
+    elif cmd == "status":
+        print(*call("GET", f"{BASE}/webhook/invoice-runs?run_id={args[0]}", headers={"X-Intake-Key": ENV["INTAKE_KEY"]}))
+    elif cmd == "inbox":
+        code, html = call("GET", f"{BASE}/webhook/review-inbox", headers=basic())
