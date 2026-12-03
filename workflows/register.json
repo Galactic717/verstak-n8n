@@ -8,12 +8,12 @@
       "typeVersion": 1,
       "position": [
         -80,
-        -340
+        -520
       ],
       "parameters": {
-        "content": "## Shared step: register a run\nThe API and the form both call this sub-workflow. The text is hashed with SHA-256: a repeated key with the same text returns the existing run, the same key with different text is a conflict, and only a new key is saved and handed to processing without waiting for it.",
-        "width": 1960,
-        "height": 720,
+        "content": "## Shared step: register a run\nThe API and the form both call this sub-workflow. The text is hashed with SHA-256: a repeated key with the same text returns the existing run, and the same key with different text is a conflict.\n\nData tables have no unique key, so two requests with the same new key can both get past the lookup. Each one saves its row and reads the rows for that key again: the row with the lowest id wins. The losing request removes its own row and answers with the winner, so only one run is processed.\n\nIf processing cannot start, this workflow fails and the error log workflow removes the run row, so a retry with the same key starts clean.",
+        "width": 2480,
+        "height": 920,
         "color": 5
       }
     },
@@ -115,7 +115,10 @@
             }
           ]
         },
-        "limit": 1
+        "limit": 1,
+        "orderBy": true,
+        "orderByColumn": "id",
+        "orderByDirection": "ASC"
       },
       "alwaysOutputData": true
     },
@@ -217,8 +220,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        1220,
-        -160
+        1200,
+        -240
       ],
       "parameters": {
         "resource": "row",
@@ -309,13 +312,82 @@
       }
     },
     {
+      "id": "59321568-4ace-53a6-a9c9-496f6e8fb773",
+      "name": "First run with this key",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        -240
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "fa1BIN4QZdp3ouZM",
+          "mode": "list",
+          "cachedResultName": "invoice_runs",
+          "cachedResultUrl": "/projects/Mq3o22OZHPj8KdI1/datatables/fa1BIN4QZdp3ouZM"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "idempotency_key",
+              "condition": "eq",
+              "keyValue": "={{ $('Resolve the idempotency key').first().json.idempotency_key }}"
+            }
+          ]
+        },
+        "limit": 1,
+        "orderBy": true,
+        "orderByColumn": "id",
+        "orderByDirection": "ASC"
+      }
+    },
+    {
+      "id": "2846901c-8e21-50f5-ba43-e557f01055e3",
+      "name": "Did this request win?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1680,
+        -240
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "82cce0c9-e404-55ff-b654-a67bef0c2ee6",
+              "leftValue": "={{ $json.run_id === $('Save the new run').first().json.run_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
       "id": "47b9bc35-ddaf-56be-8eda-956ae81e9407",
       "name": "Start processing",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        1460,
-        -160
+        1920,
+        -340
       ],
       "parameters": {
         "workflowId": {
@@ -343,8 +415,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1700,
-        -160
+        2160,
+        -340
       ],
       "parameters": {
         "assignments": {
@@ -373,13 +445,80 @@
       }
     },
     {
+      "id": "3f78345f-3e5a-5ee1-9035-bdfd2ff454be",
+      "name": "Remove the duplicate row",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1920,
+        -140
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "fa1BIN4QZdp3ouZM",
+          "mode": "list",
+          "cachedResultName": "invoice_runs",
+          "cachedResultUrl": "/projects/Mq3o22OZHPj8KdI1/datatables/fa1BIN4QZdp3ouZM"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "run_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Save the new run').first().json.run_id }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "c977e126-1d2f-5ba2-bcd6-0b0b1885497e",
+      "name": "Answer with the first run",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2160,
+        -140
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c8088f75-3d1e-5825-9e3d-281fe3036aed",
+              "name": "run_id",
+              "value": "={{ $('First run with this key').first().json.run_id }}",
+              "type": "string"
+            },
+            {
+              "id": "a7ab2dc4-b237-537e-a72e-209c05c75c36",
+              "name": "status",
+              "value": "={{ $('First run with this key').first().json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "3cc7fadc-9264-58c7-99d8-7d9d62cbe4a6",
+              "name": "fingerprint",
+              "value": "={{ $('First run with this key').first().json.fingerprint }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
       "id": "b3c0027f-7eab-5d75-9d22-2f97f669d0b6",
       "name": "Outcome: repeat",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1220,
-        40
+        1200,
+        60
       ],
       "parameters": {
         "assignments": {
@@ -413,8 +552,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1220,
-        220
+        1200,
+        240
       ],
       "parameters": {
         "assignments": {
@@ -517,7 +656,36 @@
       "main": [
         [
           {
+            "node": "First run with this key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "First run with this key": {
+      "main": [
+        [
+          {
+            "node": "Did this request win?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Did this request win?": {
+      "main": [
+        [
+          {
             "node": "Start processing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Remove the duplicate row",
             "type": "main",
             "index": 0
           }
@@ -529,6 +697,28 @@
         [
           {
             "node": "Outcome: new",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove the duplicate row": {
+      "main": [
+        [
+          {
+            "node": "Answer with the first run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answer with the first run": {
+      "main": [
+        [
+          {
+            "node": "New, repeat or conflict?",
             "type": "main",
             "index": 0
           }
