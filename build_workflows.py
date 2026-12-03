@@ -168,6 +168,7 @@ def workflow(name, nodes, connections, error_workflow=None):
 
 # ---------------------------------------------------------------- error log
 def build_errors():
+    failed = "$('On any pipeline error').first().json"
     nodes = [
         node("On any pipeline error", "n8n-nodes-base.errorTrigger", 1, (0, 0), {}),
         node("Log the error", "n8n-nodes-base.dataTable", 1.1, (260, 0), {
