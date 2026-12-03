@@ -528,3 +528,6 @@ def build_api(register_id):
             "responseBody": "{\n  \"error\": \"Send JSON {\\\"text\\\": ...} with an Idempotency-Key header\"\n}",
             "options": {"responseCode": 400}}),
         node("GET /invoice-runs", "n8n-nodes-base.webhook", 2.1, (0, 380), {
+            "path": "invoice-runs", "authentication": "headerAuth", "responseMode": "responseNode",
+            "options": {}}, credentials=CREDS["intake"], webhookId=uid("invoice-runs-status")),
+        node("Look up the run", "n8n-nodes-base.dataTable", 1.1, (220, 380), {
