@@ -252,3 +252,7 @@ def main():
             return f"failed: {body['error']}"
         return
 
+    @check("Extraction", "Ukrainian invoice: fields extracted and all checks pass")
+    def _():
+        body = wait_for(state["ua"])
+        assert body.get("status") == "waiting_approval", body
