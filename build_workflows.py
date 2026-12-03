@@ -276,3 +276,8 @@ def build_process():
         "currency": "={{ $json.currency }}",
         "due_date": "={{ $json.due_date }}",
         "checks": "={{ JSON.stringify($json.checks) }}",
+    }
+    decided = "$('Reviewer decision').first().json"
+    nodes = [
+        sticky("Note: extract", (-60, -260), (980, 620),
+               "## 1. Extract and verify\nA local Gemma 4 12B (llama.cpp, OpenAI-compatible API) reads the text. "
