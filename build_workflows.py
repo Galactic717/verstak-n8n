@@ -658,3 +658,5 @@ def build_all(ids):
     return {
         "errors": build_errors(),
         "process": workflow(NAMES["process"], *build_process(), error_workflow=ids["errors"]),
+        "register": workflow(NAMES["register"], *build_register(ids["process"]), error_workflow=ids["errors"]),
+        "api": workflow(NAMES["api"], *build_api(ids["register"]), error_workflow=ids["errors"]),
