@@ -102,6 +102,9 @@ N8N_API_KEY=... N8N_VERSION=2.50.6 python tests/live_check.py --chaos
   unique key, so all of them passed the lookup. Now each request saves its row and reads the rows for that key again;
   the lowest id wins and the others remove their row and answer with the winner.
 - **A run left half made.** When the processing workflow could not start, the run row stayed `received` forever and a
+  retry with the same key could not help. The error log workflow now removes that row (its id is `run-` plus the
+  execution id).
+- **Made-up values for missing fields.** For an invoice without an amount the model answered correctly with `null`, but
 
 ## Run it yourself
 
