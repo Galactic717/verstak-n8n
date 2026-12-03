@@ -657,6 +657,8 @@ def build_form(register_id):
             })}),
         node("Explain the PDF problem", "n8n-nodes-base.form", 1, (960, -280), {
             "operation": "completion", "respondWith": "text", "completionTitle": "Could not read the PDF",
+            "completionMessage": "The file is not a readable PDF. Paste the invoice text or upload the original PDF.",
+            "options": {}}, webhookId=uid("form-bad-pdf")),
         set_node("Collect the text", (660, 0), [
             assign("text", "={{ [$('Invoice form').first().json.text, $json.text !== $('Invoice form').first().json.text "
                            "? $json.text : ''].filter(Boolean).join('\\n').trim() }}"),
