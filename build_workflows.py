@@ -9,3 +9,12 @@ Set PROJECT, TABLES and CREDS below to the ids from your own n8n instance first.
 """
 import json
 import os
+import sys
+import urllib.request
+import uuid
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+OUT = ROOT / "workflows"
+N8N = os.environ.get("N8N_URL", "http://localhost:5678").rstrip("/") + "/api/v1"
+# Ids from your n8n instance: project, data tables and credentials.
