@@ -113,3 +113,8 @@ def columns(values: dict):
 
 def where(column, value):
     return {"matchType": "allConditions",
+            "filters": {"conditions": [{"keyName": column, "condition": "eq", "keyValue": value}]}}
+
+
+def cond(left, op_type, operation, right="", single=False):
+    c = {"id": uid(left + operation + str(right)), "leftValue": left, "rightValue": right,
