@@ -189,3 +189,10 @@ def main():
         assert status in (401, 403), f"got {status}"
         return f"HTTP {status}"
 
+    @check("Security", "Reviewer inbox without login is refused")
+    def _():
+        status, _ = http("GET", f"{BASE}/webhook/review-inbox")
+        assert status == 401, f"got {status}"
+        return "HTTP 401"
+
+    @check("Intake", "Request without Idempotency-Key gets 400")
