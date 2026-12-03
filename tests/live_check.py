@@ -394,3 +394,10 @@ def main():
 
 
 def report():
+    try:
+        models = json.loads(http("GET", f"{MODEL_URL}/models", timeout=5)[1])["data"]
+        model = ", ".join(m["id"] for m in models)
+    except Exception:
+        model = "not reachable"
+    passed = sum(1 for r in RESULTS if r[2])
+    lines = [
