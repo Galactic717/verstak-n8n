@@ -390,3 +390,9 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><title>Invoices w
 <style>body{font-family:system-ui,sans-serif;margin:40px;color:#222}table{border-collapse:collapse;width:100%}
 td,th{border-bottom:1px solid #ddd;padding:10px;text-align:left}th{background:#f4f4f6}a{color:#ff6d5a;font-weight:600}</style></head>
 <body><h1>Invoices waiting for review</h1><p>${runs.length} waiting</p>
+<table><tr><th>Run</th><th>Number</th><th>Vendor</th><th>Amount</th><th>Due</th><th></th></tr>
+${rows || '<tr><td colspan="6">Nothing to review</td></tr>'}</table></body></html>`;
+return [{ json: { html } }];
+"""
+
+STATUS_BODY = (
