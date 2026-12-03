@@ -337,3 +337,6 @@ def build_process():
                 {"fieldLabel": "Comment", "fieldType": "textarea",
                  "placeholder": "Optional note for the accountant"},
             ]},
+            "limitWaitTime": True, "resumeAmount": 7, "resumeUnit": "days",
+            "options": {"appendAttribution": False, "respondWithOptions": {"values": {
+                "respondWith": "text", "formSubmittedText": "Decision saved. The run status is updated."}}}},
