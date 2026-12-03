@@ -184,6 +184,10 @@ def build_errors():
                 "message": "={{ $json.execution.error.message }}",
                 "execution_url": "={{ $json.execution.url }}",
             })}),
+        node("Did a run fail to start?", "n8n-nodes-base.if", 2.2, (500, 0), {
+            "conditions": conditions(cond(f"={{{{ {failed}.workflow.name }}}}", "string", "equals",
+                                          NAMES["register"])),
+            "options": {}}),
     ]
     c = {}
     link(c, "On any pipeline error", "Log the error")
