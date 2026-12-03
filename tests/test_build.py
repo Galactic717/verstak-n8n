@@ -65,6 +65,10 @@ class WorkflowBuildTest(unittest.TestCase):
         checked = wf["connections"]["All key fields found?"]["main"]
         self.assertEqual([t["node"] for t in checked[1]], ["Mark needs correction"])
 
+    def test_a_request_that_loses_the_race_answers_with_the_first_run(self):
+        links = self.workflows["register"]["connections"]
+        won = links["Did this request win?"]["main"]
+        self.assertEqual([t["node"] for t in won[0]], ["Start processing"])
 
 if __name__ == "__main__":
     unittest.main()
