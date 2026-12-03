@@ -17,3 +17,11 @@ jobs:
         with:
           python-version: "3.12"
       - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Build the workflows offline
+        run: python build_workflows.py
+      - name: Workflow structure and exports
+        run: python -m unittest discover -s tests -v
+      - name: Source check logic
+        run: node --test tests/
