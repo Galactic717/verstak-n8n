@@ -82,12 +82,6 @@ that arrive with the same new key at the same moment.
 [`tests/live_check.py`](tests/live_check.py) runs every scenario against a running n8n and writes a report.
 On n8n 2.50.6 with Gemma 4 12B Q8_0 in llama.cpp (RTX 5080), 3 December 2026:
 
-| Case | Result |
-| --- | --- |
-| New invoice through the API | `202`, run waits for approval with all checks passed |
-| Same key, same text | `200`, the same `run_id`, `duplicate: true` |
-| Same key, different text | `409` |
-| No `Idempotency-Key` | `400` |
 | PDF through the form | Text read from the PDF, fields extracted, run waits for approval |
 | Amount written only in words | Model returned 18000, check failed, `needs_correction` |
 | No amount in the text | `needs_correction` with "no amount; no currency" |
