@@ -401,3 +401,6 @@ def report():
         model = "not reachable"
     passed = sum(1 for r in RESULTS if r[2])
     lines = [
+        "# Live check" + (", model server stopped" if "--model-down" in sys.argv else ""),
+        "",
+        f"Run on {datetime.now(timezone.utc).astimezone().strftime('%d %B %Y, %H:%M UTC%z')} against "
