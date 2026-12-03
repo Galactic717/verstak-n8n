@@ -334,3 +334,10 @@ def main():
 
     @check("Review", "Approval form refuses requests without the reviewer login")
     def _():
+        status, _ = http("GET", review_link(state["ua"]))
+        assert status == 401, f"got {status}"
+        return "HTTP 401"
+
+    @check("Review", "Approve writes exactly one case with the comment")
+    def _():
+        state["ua_link"] = review_link(state["ua"])
