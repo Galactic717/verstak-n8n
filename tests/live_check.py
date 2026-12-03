@@ -89,3 +89,9 @@ def multipart(fields, files=()):
         parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{value}\r\n".encode())
     for name, filename, data in files:
         parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"; filename=\"{filename}\"\r\n"
+                     "Content-Type: application/pdf\r\n\r\n".encode() + data + b"\r\n")
+    return b"".join(parts) + f"--{boundary}--\r\n".encode(), f"multipart/form-data; boundary={boundary}"
+
+
+def submit_form(text="", pdf=None):
+    files = [("field-1", "invoice.pdf", pdf)] if pdf else []
