@@ -522,3 +522,6 @@ def build_api(register_id):
             "channel": "api", "idempotency_key": "={{ $json.idempotency_key }}", "text": "={{ $json.text }}"}),
         node("Reply to the client", "n8n-nodes-base.respondToWebhook", 1.4, (900, -100), {
             "respondWith": "json", "responseBody": HTTP_BODY,
+            "options": {"responseCode": "={{ ({ new: 202, repeat: 200, conflict: 409 })[$json.outcome] }}"}}),
+        node("400 bad request", "n8n-nodes-base.respondToWebhook", 1.4, (680, 100), {
+            "respondWith": "json",
