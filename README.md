@@ -98,3 +98,4 @@ You need a self-hosted n8n (2.50 or newer) and any OpenAI-compatible model serve
 With llama.cpp, thinking is turned off through the model node's extra body: `{"chat_template_kwargs": {"enable_thinking": false}}`.
 
 1. Create three data tables:
+   - `invoice_runs`: run_id, status, channel, idempotency_key, fingerprint, source_text, document_number, vendor, amount (number), currency, due_date, checks, review_url, reviewer_comment, error
