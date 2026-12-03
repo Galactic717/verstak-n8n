@@ -333,3 +333,7 @@ def build_process():
                 {"fieldLabel": "Summary", "fieldType": "html",
                  "html": REVIEW_HTML.replace("$json.", "$('Check against the source').first().json.")},
                 {"fieldLabel": "Decision", "fieldType": "radio", "requiredField": True,
+                 "fieldOptions": {"values": [{"option": "Approve"}, {"option": "Reject"}]}},
+                {"fieldLabel": "Comment", "fieldType": "textarea",
+                 "placeholder": "Optional note for the accountant"},
+            ]},
