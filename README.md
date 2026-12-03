@@ -49,3 +49,12 @@ The model returned `18000`, which is not written anywhere in the text, so the ru
 
 ![API workflow](docs/05-api-workflow.png)
 
+![Form workflow](docs/06-form-workflow.png)
+
+**What people see:** the form with a PDF, the result page, the reviewer inbox and the approval form.
+
+<p>
+  <img src="docs/07-form-page.png" width="45%" alt="Invoice form">
+  <img src="docs/10-reviewer-form.png" width="45%" alt="Approval form">
+</p>
+
