@@ -33,3 +33,11 @@ RESULTS = []
 # ------------------------------------------------------------------ HTTP helpers
 def http(method, url, body=None, headers=None, timeout=120):
     req = urllib.request.Request(url, method=method, data=body, headers=headers or {})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode("utf-8", "replace")
+
+
+def n8n_api(method, path, body=None):
