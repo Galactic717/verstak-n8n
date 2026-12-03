@@ -248,3 +248,6 @@ EXTRACT_PROMPT = (
     "If a field is not in the text, leave it out."
 )
 
+REVIEW_HTML = (
+    "=<table style=\"width:100%;border-collapse:collapse;font-size:15px\">"
+    "<tr><td>Document</td><td><b>{{ $json.document_number }}</b></td></tr>"
