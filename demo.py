@@ -51,3 +51,10 @@ def main():
         fields = {"field-1": json.dumps([decision]), "field-2": " ".join(comment)}
         boundary = "----demo" + "x" * 16
         body = "".join(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n"
+                       for k, v in fields.items()) + f"--{boundary}--\r\n"
+        print(*call("POST", url, body.encode("utf-8"),
+                    {**basic(), "Content-Type": f"multipart/form-data; boundary={boundary}"}))
+
+
+if __name__ == "__main__":
+    main()
