@@ -317,3 +317,7 @@ def build_process():
         run_update("Mark extraction failed", (720, 140), {
             "status": "failed",
             "error": "={{ String($json.error?.message ?? $json.error ?? 'extraction failed') }}"}),
+        node("All key fields found?", "n8n-nodes-base.if", 2.2, (1000, -100), {
+            "conditions": conditions(cond("={{ $json.verified }}", "boolean", "true", single=True)),
+            "options": {}}),
+        run_update("Save fields, wait for reviewer", (1220, -180), {
