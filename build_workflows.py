@@ -89,3 +89,11 @@ def uid(seed: str) -> str:
 
 
 def node(name, type_, version, pos, params, **extra):
+    n = {"id": uid(name), "name": name, "type": type_, "typeVersion": version,
+         "position": list(pos), "parameters": params}
+    n.update(extra)
+    return n
+
+
+def table(name):
+    return {"__rl": True, "value": TABLES[name], "mode": "list", "cachedResultName": name,
