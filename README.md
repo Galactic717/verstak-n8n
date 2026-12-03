@@ -81,3 +81,7 @@ One extraction takes about 1.5 s with thinking turned off.
 | Amount written only in words | Model returned 18000, check failed, `needs_correction` |
 | No amount in the text | `needs_correction` with "no amount; no currency" |
 | English invoice, `$1,250.50` | `1250.5 USD`, all checks passed |
+| Reviewer approves | Run `approved`, one row in `invoice_cases` with the comment |
+| Reviewer rejects | Run `rejected`, nothing written to `invoice_cases` |
+| Model server stopped | Run `failed` with "Connection error." |
+
