@@ -434,7 +434,7 @@ def call_workflow(name, pos, target_id, target_key, inputs, wait=True, **extra):
         "workflowId": {"__rl": True, "value": target_id, "mode": "list", "cachedResultName": NAMES[target_key]},
         "workflowInputs": {"mappingMode": "defineBelow", "value": inputs, "matchingColumns": [],
                            "schema": schema, "attemptToConvertTypes": False, "convertFieldsToString": True},
-        "options": {"waitForSubWorkflow": wait}})
+        "options": {"waitForSubWorkflow": wait}}, **extra)
 
 
 # ---------------------------------------------------------------- shared: register a run
