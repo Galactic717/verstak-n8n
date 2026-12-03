@@ -321,3 +321,10 @@ def main():
         return f"'{title}', 1 row in pipeline_errors"
 
     @check("Form", "Empty form asks for the text")
+    def _():
+        title, _ = submit_form("")
+        assert title == "Nothing to send", title
+        return title
+
+    @check("Review", "Reviewer inbox lists the waiting runs with links")
+    def _():
