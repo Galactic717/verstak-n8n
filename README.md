@@ -77,7 +77,7 @@ that arrive with the same new key at the same moment.
 
 ![invoice_runs table](docs/11-runs-table.png)
 
-## Tested on a live instance
+## Verified on a live instance
 
 n8n 2.50.6 on Windows 11, Gemma 4 12B Q8_0 in llama.cpp on an RTX 5080, 3 December 2026.
 One extraction takes about 1.5 s with thinking turned off.
