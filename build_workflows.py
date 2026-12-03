@@ -489,8 +489,6 @@ def build_register(process_id):
                 "fingerprint": f"={{{{ {resolved}.fingerprint }}}}",
                 "source_text": f"={{{{ {resolved}.text }}}}",
             })}),
-        call_workflow("Start processing", (1340, -160), process_id, "process", {}, wait=False),
-        set_node("Outcome: new", (1560, -160), [
             assign("outcome", "new"),
             assign("run_id", "={{ $('Save the new run').first().json.run_id }}"),
             assign("status", "received"),
