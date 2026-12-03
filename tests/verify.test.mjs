@@ -49,3 +49,9 @@ test('a currency the text does not mention is rejected', () => {
 });
 
 test('US number format and the dollar sign are understood', () => {
+  const text = 'Invoice #A-7731 from Northwind Analytics LLC. Total due: $1,250.50 (due 17 Dec 2026).';
+  const result = check(text, { document_number: 'A-7731', amount: 1250.5, currency: 'USD' });
+  assert.equal(result.verified, true);
+});
+
+test('a missing amount is reported, not guessed', () => {
