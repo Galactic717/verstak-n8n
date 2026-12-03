@@ -75,6 +75,9 @@ class WorkflowBuildTest(unittest.TestCase):
         self.assertEqual((first["parameters"]["orderByColumn"], first["parameters"]["orderByDirection"]), ("id", "ASC"))
 
     def test_error_log_removes_a_run_that_never_started(self):
+        wf = self.workflows["errors"]
+        check = next(n for n in wf["nodes"] if n["name"] == "Did a run fail to start?")
+        self.assertEqual(check["parameters"]["conditions"]["conditions"][0]["rightValue"], bw.NAMES["register"])
 
 if __name__ == "__main__":
     unittest.main()
