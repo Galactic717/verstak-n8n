@@ -340,3 +340,7 @@ def build_process():
             "limitWaitTime": True, "resumeAmount": 7, "resumeUnit": "days",
             "options": {"appendAttribution": False, "respondWithOptions": {"values": {
                 "respondWith": "text", "formSubmittedText": "Decision saved. The run status is updated."}}}},
+            credentials=CREDS["reviewer"], webhookId=uid("reviewer-decision")),
+        node("Approved?", "n8n-nodes-base.if", 2.2, (1660, -180), {
+            "conditions": conditions(cond("={{ $json.Decision }}", "string", "equals", "Approve")),
+            "options": {}}),
