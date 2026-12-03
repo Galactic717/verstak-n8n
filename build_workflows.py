@@ -672,3 +672,8 @@ def main():
     OUT.mkdir(exist_ok=True)
     existing = {w["name"]: w["id"] for w in api("GET", "/workflows?limit=250")["data"]}
     ids = {k: existing.get(v, f"<{k}-id>") for k, v in NAMES.items()}
+    # Deploy one at a time: each workflow needs the id of the one it calls.
+    for key in ("errors", "process", "register", "api", "form"):
+        wf = build_all(ids)[key]
+        ids[key] = upsert(wf, existing)
+        text = json.dumps(wf, ensure_ascii=False, indent=2) + "\n"
