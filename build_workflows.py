@@ -492,6 +492,9 @@ def build_register(process_id):
         node("First run with this key", "n8n-nodes-base.dataTable", 1.1, (1340, -160), {
             "resource": "row", "operation": "get", "dataTableId": table("invoice_runs"),
             **where("idempotency_key", f"={{{{ {resolved}.idempotency_key }}}}"), "limit": 1,
+            "orderBy": True, "orderByColumn": "id", "orderByDirection": "ASC"}),
+        node("Did this request win?", "n8n-nodes-base.if", 2.2, (1560, -160), {
+            "conditions": conditions(cond(f"={{{{ $json.run_id === {saved}.run_id }}}}", "boolean", "true",
             assign("outcome", "new"),
             assign("run_id", "={{ $('Save the new run').first().json.run_id }}"),
             assign("status", "received"),
