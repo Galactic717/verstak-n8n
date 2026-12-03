@@ -159,3 +159,12 @@ def simple_pdf(lines):
 
 
 # ------------------------------------------------------------------ check runner
+def check(area, name):
+    def wrap(fn):
+        start = time.time()
+        try:
+            detail = fn() or ""
+            ok = True
+        except AssertionError as e:
+            ok, detail = False, str(e)
+        except Exception as e:  # report and keep going
