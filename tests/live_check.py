@@ -269,3 +269,8 @@ def main():
         return f"EN-{STAMP}, 1250.5 USD"
 
     @check("Source check", "Amount written only in words never reaches a reviewer")
+    def _():
+        text = f"Рахунок № PR-{STAMP} від ТОВ \"Будмаркет\" на вісімнадцять тисяч гривень, оплатити до 20.12.2026."
+        _, answer = submit(text, key=f"words-{STAMP}")
+        body = wait_for(answer["run_id"])
+        assert body.get("status") == "needs_correction", body
