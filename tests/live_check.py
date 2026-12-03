@@ -360,3 +360,7 @@ def main():
 
     @check("Review", "Reject records the decision and writes no case")
     def _():
+        decide(review_link(state["en"]), "Reject", "Live check rejection")
+        time.sleep(2)
+        body = run_status(state["en"])[1]
+        cases = table_rows("invoice_cases", run_id=state["en"])
