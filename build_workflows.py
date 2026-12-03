@@ -134,3 +134,10 @@ def assign(name, value, type_="string"):
 
 
 def set_node(name, pos, assignments, keep_other=False):
+    params = {"assignments": {"assignments": assignments}, "options": {}}
+    if keep_other:
+        params["includeOtherFields"] = True
+    return node(name, "n8n-nodes-base.set", 3.4, pos, params)
+
+
+def sticky(name, pos, size, content, color=7):
