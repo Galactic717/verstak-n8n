@@ -443,3 +443,7 @@ def build_register(process_id):
                 {"conditions": conditions(cond(f"={{{{ $json.fingerprint === {resolved}.fingerprint }}}}",
                                                "boolean", "true", single=True)),
                  "renameOutput": True, "outputKey": "repeat"},
+                {"conditions": conditions(cond(f"={{{{ $json.fingerprint !== {resolved}.fingerprint }}}}",
+                                               "boolean", "true", single=True)),
+                 "renameOutput": True, "outputKey": "conflict"},
+            ]}, "options": {}}),
