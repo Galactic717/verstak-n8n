@@ -228,3 +228,7 @@ def main():
 
     @check("Intake", "8 parallel requests with one new key create one run")
     def _():
+        key, text = f"race-{STAMP}", f"Invoice RACE-{STAMP} from Test LLC, total 100,00 UAH"
+        with concurrent.futures.ThreadPoolExecutor(8) as pool:
+            answers = list(pool.map(lambda _: submit(text, key=key), range(8)))
+        codes = sorted(a[0] for a in answers)
