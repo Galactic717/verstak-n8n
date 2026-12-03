@@ -302,3 +302,7 @@ def build_process():
                 {"name": "currency", "type": "string", "required": False,
                  "description": "Currency as ISO 4217 code: UAH, USD or EUR"},
                 {"name": "due_date", "type": "string", "required": False,
+                 "description": "Payment due date exactly as written"},
+            ]},
+            "options": {"systemPromptTemplate": EXTRACT_PROMPT}},
+            retryOnFail=True, maxTries=2, waitBetweenTries=3000, onError="continueErrorOutput"),
