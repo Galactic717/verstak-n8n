@@ -144,6 +144,7 @@ The sample PDFs in `samples/` are made up for the demo.
 - The check only proves that a value appears in the text. If a line item happens to have the same number as a wrong total,
   it passes, which is why the reviewer still sees the original text on the approval form.
 - The reviewer finds new runs on the inbox page. In a team setup a Slack or email node would send the link instead.
+- `live_check.py --chaos` unpublishes the processing workflow for about a second. Run it on a test instance only.
 
 ## Українською
 
