@@ -8,3 +8,9 @@ const workflow = JSON.parse(readFileSync(new URL('../workflows/process.json', im
 const code = workflow.nodes.find((n) => n.name === 'Check against the source').parameters.jsCode;
 
 function check(sourceText, modelOutput) {
+  const run = { run_id: 'run-1', source_text: sourceText };
+  const $ = () => ({ first: () => ({ json: run }) });
+  const $input = { first: () => ({ json: { output: modelOutput } }) };
+  return new Function('$', '$input', code)($, $input)[0].json;
+}
+
