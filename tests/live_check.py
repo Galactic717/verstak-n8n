@@ -284,3 +284,7 @@ def main():
         assert body.get("status") == "needs_correction" and "no amount" in (body.get("error") or ""), body
         return f"needs_correction: {body.get('error')}"
 
+    @check("Form", "Pasted text creates a run and shows its id")
+    def _():
+        text = f"Invoice FT-{STAMP} from Form Test LLC, amount 2 400,00 UAH, due 30.12.2026."
+        title, message = submit_form(text)
