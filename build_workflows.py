@@ -251,3 +251,5 @@ EXTRACT_PROMPT = (
 REVIEW_HTML = (
     "=<table style=\"width:100%;border-collapse:collapse;font-size:15px\">"
     "<tr><td>Document</td><td><b>{{ $json.document_number }}</b></td></tr>"
+    "<tr><td>Vendor</td><td>{{ $json.vendor ?? '-' }} {{ $json.checks.vendor === false ? '(not found in text)' : '' }}</td></tr>"
+    "<tr><td>Amount</td><td><b>{{ Number($json.amount).toLocaleString('uk-UA', { minimumFractionDigits: 2 }) }} {{ $json.currency }}</b></td></tr>"
