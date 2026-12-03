@@ -363,3 +363,7 @@ def build_process():
             "status": "rejected", "reviewer_comment": f"={{{{ {decided}.Comment ?? '' }}}}"}),
     ]
     c = {}
+    link(c, "When intake starts a run", "Mark as extracting")
+    link(c, "Mark as extracting", "Extract invoice fields")
+    link(c, "Gemma 4 12B (local)", "Extract invoice fields", kind="ai_languageModel")
+    link(c, "Extract invoice fields", "Check against the source", 0)
