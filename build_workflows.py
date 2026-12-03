@@ -284,3 +284,5 @@ def build_process():
                "The check step then looks for the number, amount and currency in the original text, "
                "so a value the model made up never reaches a reviewer.", 7),
         sticky("Note: approve", (960, -260), (1000, 620),
+               "## 2. Human approval\nThe run pauses on a form protected by the reviewer login. "
+               "Only an approved run is written to `invoice_cases`, and the upsert by run_id keeps it to one row.", 4),
