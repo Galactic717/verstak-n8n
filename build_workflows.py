@@ -289,3 +289,7 @@ def build_process():
         node("When intake starts a run", "n8n-nodes-base.executeWorkflowTrigger", 1.1, (0, 0),
              {"inputSource": "passthrough"}),
         run_update("Mark as extracting", (220, 0), {"status": "extracting"}),
+        node("Extract invoice fields", "@n8n/n8n-nodes-langchain.informationExtractor", 1.2, (440, 0), {
+            "text": "={{ $('When intake starts a run').first().json.source_text }}",
+            "schemaType": "fromAttributes",
+            "attributes": {"attributes": [
