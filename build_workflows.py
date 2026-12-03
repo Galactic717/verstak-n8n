@@ -545,3 +545,6 @@ def build_api(register_id):
             **where("status", "waiting_approval"), "returnAll": True,
             "orderBy": True, "orderByColumn": "createdAt", "orderByDirection": "DESC"},
             alwaysOutputData=True),
+        node("Render the inbox page", "n8n-nodes-base.code", 2, (440, 700), {"jsCode": INBOX_JS},
+             notes="Why Code: loops over rows and escapes user and model text for HTML."),
+        node("Send the page", "n8n-nodes-base.respondToWebhook", 1.4, (660, 700), {
