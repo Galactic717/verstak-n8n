@@ -14,3 +14,8 @@ function check(sourceText, modelOutput) {
   return new Function('$', '$input', code)($, $input)[0].json;
 }
 
+const invoice = 'Рахунок № INV-2026-0412 від ТОВ "Світлопарк" на суму 18 450,00 грн. Оплатити до 15.12.2026.';
+const fields = {
+  document_number: 'INV-2026-0412', vendor: 'ТОВ "Світлопарк"', amount: 18450, currency: 'UAH', due_date: '15.12.2026',
+};
+
