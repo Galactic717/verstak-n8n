@@ -2,6 +2,7 @@
 
 [![ci](https://github.com/Galactic717/verstak-n8n/actions/workflows/ci.yml/badge.svg)](https://github.com/Galactic717/verstak-n8n/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/v/release/Galactic717/verstak-n8n)](https://github.com/Galactic717/verstak-n8n/releases)
+[![live check](https://img.shields.io/badge/live%20check-24%2F24-brightgreen)](docs/live-check.md)
 
 Invoice and request intake with human approval, built in self-hosted n8n.
 It is the n8n version of [verstak-agent](https://github.com/Galactic717/verstak-agent):
