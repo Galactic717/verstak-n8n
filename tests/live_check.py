@@ -236,3 +236,12 @@ def main():
         rows = table_rows("invoice_runs", idempotency_key=key)
         assert codes == [200] * 7 + [202] and len(ids) == 1 and len(rows) == 1, f"codes {codes}, ids {ids}, rows {len(rows)}"
         state["race"] = ids.pop()
+        return f"one 202 and seven 200, all {state['race']}, 1 row"
+
+    @check("Status", "Unknown run id gets 404")
+    def _():
+        status, _ = run_status("run-does-not-exist")
+        assert status == 404, f"got {status}"
+        return "HTTP 404"
+
+    if model_down:
