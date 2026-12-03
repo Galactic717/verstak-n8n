@@ -367,3 +367,7 @@ def build_process():
     link(c, "Mark as extracting", "Extract invoice fields")
     link(c, "Gemma 4 12B (local)", "Extract invoice fields", kind="ai_languageModel")
     link(c, "Extract invoice fields", "Check against the source", 0)
+    link(c, "Extract invoice fields", "Mark extraction failed", 1)
+    link(c, "Check against the source", "All key fields found?")
+    link(c, "All key fields found?", "Save fields, wait for reviewer", 0)
+    link(c, "All key fields found?", "Mark needs correction", 1)
