@@ -1,0 +1,356 @@
+{
+  "name": "Invoice form · paste text or upload PDF",
+  "nodes": [
+    {
+      "id": "13631cc5-616c-5d03-a770-44e79a4f4922",
+      "name": "Note: form",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -340
+      ],
+      "parameters": {
+        "content": "## Invoice form\nPeople paste the invoice text or attach a PDF, and n8n reads the PDF text. The shared step registers the run, then the page shows its id. Sending the same text twice returns the run that already exists.",
+        "width": 1720,
+        "height": 660,
+        "color": 7
+      }
+    },
+    {
+      "id": "5795e609-5a8f-5052-8d10-5e2f3e792740",
+      "name": "Invoice form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "formTitle": "Send an invoice for approval",
+        "formDescription": "Paste the invoice text or attach the PDF. A reviewer approves it before anything is recorded.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Invoice text",
+              "fieldName": "text",
+              "fieldType": "textarea",
+              "placeholder": "e.g. Invoice INV-2026-0412 from Svitlopark LLC, 18 450,00 UAH, due 15.12.2026"
+            },
+            {
+              "fieldLabel": "Or attach a PDF",
+              "fieldName": "pdf",
+              "fieldType": "file",
+              "multipleFiles": false,
+              "acceptFileTypes": ".pdf"
+            }
+          ]
+        },
+        "options": {
+          "path": "submit-invoice",
+          "buttonLabel": "Send for approval",
+          "appendAttribution": false
+        }
+      },
+      "webhookId": "4c759e0e-149a-5c14-a253-a93237e7f668"
+    },
+    {
+      "id": "04e6766f-5a19-59d7-88ef-f0116ea146a9",
+      "name": "PDF attached?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6613fa85-78c6-5ad9-acf2-5fddc8871bdc",
+              "leftValue": "={{ $binary.pdf !== undefined }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "3f7432fb-76a2-5163-87cd-06d6a16093bf",
+      "name": "Read text from the PDF",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        -120
+      ],
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "pdf",
+        "options": {
+          "joinPages": true
+        }
+      }
+    },
+    {
+      "id": "b4056e68-efdb-574a-a136-b0ea5966f2d3",
+      "name": "Collect the text",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1a5d58d1-1a5d-58fa-977f-220466c7c333",
+              "name": "text",
+              "value": "={{ [$('Invoice form').first().json.text, $json.text !== $('Invoice form').first().json.text ? $json.text : ''].filter(Boolean).join('\\n').trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "40133e63-ab30-52ad-bf40-fe3bd70a29e6",
+      "name": "Any text?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2834d448-7bb2-56c6-84bc-19d685eacaca",
+              "leftValue": "={{ $json.text }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "fd2c49a9-0373-520a-92d5-feee0e352320",
+      "name": "Register the run",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1200,
+        -100
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "Rzke5yONoZMCsOF7",
+          "mode": "list",
+          "cachedResultName": "Invoice intake · register run (shared)"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "channel": "form",
+            "idempotency_key": "",
+            "text": "={{ $json.text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "channel",
+              "displayName": "channel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "idempotency_key",
+              "displayName": "idempotency_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "text",
+              "displayName": "text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "c9778400-eb20-55bd-ba0c-a563f73b51ee",
+      "name": "Show the result",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        -100
+      ],
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "={{ $json.outcome === 'new' ? 'Invoice received' : 'Already sent' }}",
+        "completionMessage": "={{ $json.outcome === 'new' ? 'Run ' + $json.run_id + ' is being checked and will go to a reviewer.' : 'This invoice was already sent as ' + $json.run_id + ' (status: ' + $json.status + ').' }}",
+        "options": {}
+      },
+      "webhookId": "0d873fc9-b2a8-5a4b-9205-7063e74361be"
+    },
+    {
+      "id": "25204dc6-4ea4-5b2b-bf9b-e5f0dc2b880b",
+      "name": "Ask for the text",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        140
+      ],
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "Nothing to send",
+        "completionMessage": "Paste the invoice text or attach a PDF that has a text layer.",
+        "options": {}
+      },
+      "webhookId": "dfa7470b-b14a-5f70-8ab2-7d9bf12ff212"
+    }
+  ],
+  "connections": {
+    "Invoice form": {
+      "main": [
+        [
+          {
+            "node": "PDF attached?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PDF attached?": {
+      "main": [
+        [
+          {
+            "node": "Read text from the PDF",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Collect the text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read text from the PDF": {
+      "main": [
+        [
+          {
+            "node": "Collect the text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect the text": {
+      "main": [
+        [
+          {
+            "node": "Any text?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any text?": {
+      "main": [
+        [
+          {
+            "node": "Register the run",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ask for the text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Register the run": {
+      "main": [
+        [
+          {
+            "node": "Show the result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all",
+    "timezone": "Europe/Kyiv",
+    "errorWorkflow": "8KAJ23SvI7gR2IwJ"
+  }
+}
