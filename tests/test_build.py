@@ -82,6 +82,9 @@ class WorkflowBuildTest(unittest.TestCase):
         self.assertEqual([t["node"] for t in branch], ["Remove the run that did not start"])
 
     def test_every_extracted_field_may_be_null(self):
+        extractor = next(n for n in self.workflows["process"]["nodes"] if n["name"] == "Extract invoice fields")
+        schema = json.loads(extractor["parameters"]["inputSchema"])
+        self.assertEqual(sorted(schema["required"]), sorted(schema["properties"]))
 
 if __name__ == "__main__":
     unittest.main()
