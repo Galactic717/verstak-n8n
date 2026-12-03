@@ -4,3 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
+const workflow = JSON.parse(readFileSync(new URL('../workflows/process.json', import.meta.url), 'utf8'));
+const code = workflow.nodes.find((n) => n.name === 'Check against the source').parameters.jsCode;
+
+function check(sourceText, modelOutput) {
