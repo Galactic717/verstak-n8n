@@ -510,3 +510,8 @@ def build_api(register_id):
             "responseMode": "responseNode", "options": {}},
             credentials=CREDS["intake"], webhookId=uid("invoice-intake")),
         set_node("Read the request", (220, 0), [
+            assign("idempotency_key", "={{ $json.headers['idempotency-key'] ?? '' }}"),
+            assign("text", "={{ String($json.body?.text ?? '').trim() }}"),
+        ]),
+        node("Key and text present?", "n8n-nodes-base.if", 2.2, (440, 0), {
+            "conditions": conditions(
