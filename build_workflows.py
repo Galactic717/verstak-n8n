@@ -503,3 +503,6 @@ def build_api(register_id):
                "## GET /webhook/invoice-runs?run_id=...\nRun status and extracted fields for the API client "
                "that submitted it (intake key).", 7),
         sticky("Note: inbox", (-60, 580), (1360, 300),
+               "## GET /webhook/review-inbox\nReviewer page behind basic auth: runs waiting for approval, "
+               "each with a link to its approval form.", 4),
+        node("POST /invoice-intake", "n8n-nodes-base.webhook", 2.1, (0, 0), {
