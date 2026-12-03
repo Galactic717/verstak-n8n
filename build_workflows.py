@@ -625,3 +625,8 @@ def build_form(register_id):
 
 
 # ---------------------------------------------------------------- deploy
+def api(method, path, body=None):
+    key = os.environ.get("N8N_API_KEY")
+    if not key:
+        raise SystemExit("Set N8N_API_KEY to an n8n API key to deploy.")
+    req = urllib.request.Request(N8N + path, method=method,
