@@ -355,3 +355,8 @@ def main():
         time.sleep(1)
         cases = table_rows("invoice_cases", run_id=state["ua"])
         in_inbox = review_link(state["ua"]) is not None
+        assert len(cases) == 1 and not in_inbox, f"cases {len(cases)}, still in inbox: {in_inbox}"
+        return f"HTTP {status}, still 1 case, run is no longer in the inbox"
+
+    @check("Review", "Reject records the decision and writes no case")
+    def _():
