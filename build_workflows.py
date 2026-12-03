@@ -201,3 +201,8 @@ const CURRENCIES = {
 };
 
 const problems = [];
+const checks = {};
+
+const documentNumber = found.document_number ? String(found.document_number).trim() : null;
+checks.document_number = !!documentNumber && squash(documentNumber).length >= 3
+  && squash(text).includes(squash(documentNumber));
