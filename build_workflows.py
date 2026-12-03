@@ -503,6 +503,10 @@ def build_register(process_id):
             assign("run_id", f"={{{{ {saved}.run_id }}}}"),
             assign("status", "received"),
         ]),
+        node("Remove the duplicate row", "n8n-nodes-base.dataTable", 1.1, (1780, -60), {
+            "resource": "row", "operation": "deleteRows", "dataTableId": table("invoice_runs"),
+            **where("run_id", f"={{{{ {saved}.run_id }}}}"), "options": {}}),
+        ]),
         set_node("Outcome: repeat", (1120, 40), [
             assign("outcome", "repeat"), assign("run_id", "={{ $json.run_id }}"),
             assign("status", "={{ $json.status }}"),
