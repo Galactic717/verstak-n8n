@@ -141,3 +141,9 @@ def set_node(name, pos, assignments, keep_other=False):
 
 
 def sticky(name, pos, size, content, color=7):
+    return node(name, "n8n-nodes-base.stickyNote", 1, pos,
+                {"content": content, "width": size[0], "height": size[1], "color": color})
+
+
+def link(connections, src, dst, out=0, kind="main"):
+    outs = connections.setdefault(src, {}).setdefault(kind, [])
