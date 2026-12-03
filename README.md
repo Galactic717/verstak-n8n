@@ -122,3 +122,6 @@ The sample PDFs in `samples/` are made up for the demo.
 
 ## Limits
 
+- n8n data tables have no unique constraint. Two requests with the same new key that arrive at the same moment can both pass
+  the lookup. verstak-agent solves this with a unique key in PostgreSQL; here the Postgres node with `INSERT ... ON CONFLICT`
+  would do the same.
