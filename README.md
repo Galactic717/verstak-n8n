@@ -141,9 +141,6 @@ The sample PDFs in `samples/` are made up for the demo.
 
 ## Limits
 
-- n8n data tables have no unique constraint. Two requests with the same new key that arrive at the same moment can both pass
-  the lookup. verstak-agent solves this with a unique key in PostgreSQL; here the Postgres node with `INSERT ... ON CONFLICT`
-  would do the same.
 - The check only proves that a value appears in the text. If a line item happens to have the same number as a wrong total,
   it passes, which is why the reviewer still sees the original text on the approval form.
 - The reviewer finds new runs on the inbox page. In a team setup a Slack or email node would send the link instead.
