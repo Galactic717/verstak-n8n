@@ -31,3 +31,9 @@ test('an amount written as text is parsed the same way', () => {
 
 test('an amount the model calculated from words is rejected', () => {
   const text = 'Рахунок № ПР-118 від ТОВ "Будмаркет" на вісімнадцять тисяч гривень, оплатити до 20.12.2026.';
+  const result = check(text, { document_number: 'ПР-118', amount: 18000, currency: 'UAH' });
+  assert.equal(result.verified, false);
+  assert.deepEqual(result.problems, ['amount 18000 is not in the text']);
+});
+
+test('a document number that is not in the text is rejected', () => {
