@@ -18,3 +18,11 @@ ROOT = Path(__file__).parent
 OUT = ROOT / "workflows"
 N8N = os.environ.get("N8N_URL", "http://localhost:5678").rstrip("/") + "/api/v1"
 # Ids from your n8n instance: project, data tables and credentials.
+PROJECT = "Mq3o22OZHPj8KdI1"
+TABLES = {
+    "invoice_runs": "fa1BIN4QZdp3ouZM",
+    "invoice_cases": "NCRGFEPDRQ3OBy19",
+    "pipeline_errors": "b70FGEC0eoSYgO2P",
+}
+CREDS = {
+    "llm": {"openAiApi": {"id": "oR17zCvrU8bp1JE6", "name": "Local Gemma 4 12B (llama.cpp)"}},
