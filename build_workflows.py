@@ -588,3 +588,7 @@ def build_form(register_id):
             webhookId=uid("invoice-form")),
         node("PDF attached?", "n8n-nodes-base.if", 2.2, (220, 0), {
             "conditions": conditions(cond("={{ $binary.pdf !== undefined }}", "boolean", "true", single=True)),
+            "options": {}}),
+        node("Read text from the PDF", "n8n-nodes-base.extractFromFile", 1.1, (440, -120), {
+            "operation": "pdf", "binaryPropertyName": "pdf", "options": {"joinPages": True}}),
+        set_node("Collect the text", (660, 0), [
