@@ -488,3 +488,11 @@ def build_register(process_id):
 # ---------------------------------------------------------------- HTTP API: intake, status, reviewer inbox
 HTTP_BODY = (
     "={{ $json.outcome === 'conflict' ? { error: 'Idempotency-Key was already used for a different request', "
+    "run_id: $json.run_id } : { run_id: $json.run_id, status: $json.status, duplicate: $json.outcome === 'repeat', "
+    "status_url: '/webhook/invoice-runs?run_id=' + $json.run_id } }}"
+)
+
+
+def build_api(register_id):
+    nodes = [
+        sticky("Note: intake", (-60, -240), (1360, 480),
