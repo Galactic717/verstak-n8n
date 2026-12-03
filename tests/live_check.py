@@ -45,3 +45,12 @@ def n8n_api(method, path, body=None):
                         {"X-N8N-API-KEY": API_KEY, "Content-Type": "application/json"})
     if status >= 300:
         raise RuntimeError(f"n8n API {method} {path}: {status} {text[:200]}")
+    return json.loads(text) if text else {}
+
+
+def reviewer():
+    token = base64.b64encode(f"{ENV['REVIEWER_USER']}:{ENV['REVIEWER_PASSWORD']}".encode()).decode()
+    return {"Authorization": "Basic " + token}
+
+
+def submit(text, key=None, intake_key=True):
