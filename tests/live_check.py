@@ -216,3 +216,8 @@ def main():
 
     @check("Intake", "Same key and same text returns the same run (200)")
     def _():
+        status, body = submit(UA, key=f"ua-{STAMP}")
+        assert status == 200 and body.get("run_id") == state["ua"] and body.get("duplicate") is True, f"{status} {body}"
+        return f"HTTP 200, {body['run_id']}, duplicate"
+
+    @check("Intake", "Same key with different text gets 409")
