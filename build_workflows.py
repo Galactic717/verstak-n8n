@@ -173,6 +173,7 @@ def build_errors():
         sticky("Note: errors", (-60, -200), (900, 420),
                "## Error log\nEvery invoice workflow reports unexpected failures here. The error is saved to "
                "`pipeline_errors`. If the shared register step failed, its run never started processing, so the "
+               "run row (`run-` + execution id) is removed and a retry with the same key starts clean.", 3),
         node("On any pipeline error", "n8n-nodes-base.errorTrigger", 1, (0, 0), {}),
         node("Log the error", "n8n-nodes-base.dataTable", 1.1, (260, 0), {
             "resource": "row", "operation": "insert", "dataTableId": table("pipeline_errors"),
