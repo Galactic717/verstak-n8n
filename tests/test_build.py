@@ -49,3 +49,9 @@ class WorkflowBuildTest(unittest.TestCase):
 
     def test_workflows_hold_no_secret_values(self):
         text = json.dumps(self.workflows)
+        for marker in ("apiKey", "password", "X-N8N-API-KEY"):
+            self.assertNotIn(marker, text)
+
+    def test_exports_match_the_builder(self):
+        for key, wf in self.workflows.items():
+            exported = json.loads((ROOT / "workflows" / f"{key}.json").read_text(encoding="utf-8"))
