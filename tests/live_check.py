@@ -409,3 +409,8 @@ def report():
         "",
         f"**{passed} of {len(RESULTS)} checks passed.**",
         "",
+        "| # | Area | Check | Result | Details | Time |",
+        "| ---: | --- | --- | :---: | --- | ---: |",
+    ]
+    for i, (area, name, ok, detail, seconds) in enumerate(RESULTS, 1):
+        detail = detail.replace("|", "\\|")
