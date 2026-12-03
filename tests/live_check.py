@@ -76,3 +76,13 @@ def wait_for(run_id, timeout=120):
     deadline = time.time() + timeout
     while time.time() < deadline:
         _, body = run_status(run_id)
+        if body.get("status") not in ("received", "extracting", None):
+            return body
+        time.sleep(1)
+    return body
+
+
+def multipart(fields, files=()):
+    boundary = "----livecheck" + STAMP
+    parts = []
+    for name, value in fields.items():
