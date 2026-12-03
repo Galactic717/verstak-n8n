@@ -104,3 +104,12 @@ With llama.cpp, thinking is turned off through the model node's extra body: `{"c
 2. Create three credentials: OpenAI API with the base URL of your model server, Header Auth `X-Intake-Key` for the API,
    and Basic Auth for the reviewer.
 3. Either import the files from `workflows/` in this order: errors, process, register, api, form, then pick your tables
+   and credentials in the nodes and publish. Or put your ids into `build_workflows.py` and run:
+
+```bash
+N8N_API_KEY=... python build_workflows.py --deploy
+```
+
+To send test requests, put `INTAKE_KEY`, `REVIEWER_USER` and `REVIEWER_PASSWORD` into `.env.local` and use [demo.py](demo.py):
+
+```bash
