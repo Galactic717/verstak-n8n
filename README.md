@@ -85,6 +85,7 @@ On n8n 2.50.6 with Gemma 4 12B Q8_0 in llama.cpp (RTX 5080), 3 December 2026:
 | Report | Result | What it covers |
 | --- | :---: | --- |
 | [live-check.md](docs/live-check.md) | 24 / 24 | Auth, validation, idempotency, 8 parallel requests, extraction in Ukrainian and English, source check, form with text and PDF, unreadable file, reviewer inbox, approve, reject, double submit, processing that cannot start |
+| [live-check-model-down.md](docs/live-check-model-down.md) | 10 / 10 | The same intake checks with the model server stopped: runs end as `failed` |
 
 Automated tests run in CI: the workflow structure, the exports matching the builder, and the source check on seven cases.
 
