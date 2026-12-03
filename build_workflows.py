@@ -473,3 +473,7 @@ def build_register(process_id):
         ]),
     ]
     c = {}
+    link(c, "When a channel registers a run", "SHA-256 of the text")
+    link(c, "SHA-256 of the text", "Resolve the idempotency key")
+    link(c, "Resolve the idempotency key", "Find a run with this key")
+    link(c, "Find a run with this key", "New, repeat or conflict?")
