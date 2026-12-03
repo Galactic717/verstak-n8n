@@ -73,7 +73,7 @@ that arrive with the same new key at the same moment.
 
 ![Reviewer inbox](docs/09-review-inbox.png)
 
-**Data table** with the runs from the tests below.
+**Data table** after the live check below: approved, rejected, waiting, sent back and failed runs.
 
 ![invoice_runs table](docs/11-runs-table.png)
 
