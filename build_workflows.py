@@ -580,3 +580,7 @@ def build_form(register_id):
             "formFields": {"values": [
                 {"fieldLabel": "Invoice text", "fieldName": "text", "fieldType": "textarea",
                  "placeholder": "e.g. Invoice INV-2026-0412 from Svitlopark LLC, 18 450,00 UAH, due 15.12.2026"},
+                {"fieldLabel": "Or attach a PDF", "fieldName": "pdf", "fieldType": "file",
+                 "multipleFiles": False, "acceptFileTypes": ".pdf"},
+            ]},
+            "options": {"path": "submit-invoice", "buttonLabel": "Send for approval",
