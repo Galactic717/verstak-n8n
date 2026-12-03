@@ -220,3 +220,8 @@ const currency = Object.keys(CURRENCIES).find((code) => code === rawCurrency
 checks.currency = !!currency && CURRENCIES[currency].some((word) => upperText.includes(word));
 if (!checks.currency) problems.push(found.currency ? `currency ${found.currency} is not in the text` : 'no currency');
 
+const vendor = found.vendor ? String(found.vendor).trim() : null;
+const vendorCore = squash(vendor).replace(/^(ТОВ|ФОП|ПП|ПАТ|АТ|LLC|LTD|INC)/, '');
+checks.vendor = vendor ? squash(text).includes(vendorCore) : null;
+
+const dueDate = found.due_date ? String(found.due_date).trim() : null;
