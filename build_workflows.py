@@ -477,3 +477,8 @@ def build_register(process_id):
     link(c, "SHA-256 of the text", "Resolve the idempotency key")
     link(c, "Resolve the idempotency key", "Find a run with this key")
     link(c, "Find a run with this key", "New, repeat or conflict?")
+    link(c, "New, repeat or conflict?", "Save the new run", 0)
+    link(c, "New, repeat or conflict?", "Outcome: repeat", 1)
+    link(c, "New, repeat or conflict?", "Outcome: conflict", 2)
+    link(c, "Save the new run", "Start processing")
+    link(c, "Start processing", "Outcome: new")
