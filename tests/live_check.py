@@ -232,3 +232,7 @@ def main():
         with concurrent.futures.ThreadPoolExecutor(8) as pool:
             answers = list(pool.map(lambda _: submit(text, key=key), range(8)))
         codes = sorted(a[0] for a in answers)
+        ids = {a[1].get("run_id") for a in answers}
+        rows = table_rows("invoice_runs", idempotency_key=key)
+        assert codes == [200] * 7 + [202] and len(ids) == 1 and len(rows) == 1, f"codes {codes}, ids {ids}, rows {len(rows)}"
+        state["race"] = ids.pop()
