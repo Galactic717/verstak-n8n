@@ -89,7 +89,7 @@ Automated tests run in CI: the workflow structure, the exports matching the buil
 
 ```bash
 python -m unittest discover -s tests
-node --test tests/
+node --test tests/verify.test.mjs
 ```
 
 ## Run it yourself
