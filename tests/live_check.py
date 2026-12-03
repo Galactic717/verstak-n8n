@@ -113,3 +113,9 @@ def submit_form(text="", pdf=None):
 def table_rows(name, **match):
     tables = {t["name"]: t["id"] for t in n8n_api("GET", "/data-tables")["data"]}
     rows, cursor = [], None
+    while True:
+        page = n8n_api("GET", f"/data-tables/{tables[name]}/rows?limit=100" + (f"&cursor={cursor}" if cursor else ""))
+        rows += page["data"]
+        cursor = page.get("nextCursor")
+        if not cursor:
+            break
