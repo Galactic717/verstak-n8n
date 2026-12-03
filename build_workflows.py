@@ -388,3 +388,5 @@ const rows = runs.map((r) => `<tr><td>${esc(r.run_id)}</td><td>${esc(r.document_
   + `<td><a href="${esc(r.review_url)}">Review</a></td></tr>`).join('');
 const html = `<!doctype html><html><head><meta charset="utf-8"><title>Invoices waiting for review</title>
 <style>body{font-family:system-ui,sans-serif;margin:40px;color:#222}table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid #ddd;padding:10px;text-align:left}th{background:#f4f4f6}a{color:#ff6d5a;font-weight:600}</style></head>
+<body><h1>Invoices waiting for review</h1><p>${runs.length} waiting</p>
