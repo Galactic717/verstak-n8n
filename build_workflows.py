@@ -625,7 +625,8 @@ def build_form(register_id):
         sticky("Note: form", (-60, -260), (1600, 620),
                "## Invoice form\nPeople paste the invoice text or attach a PDF, and n8n reads the PDF text. "
                "The shared step registers the run, then the page shows its id. "
-               "Sending the same text twice returns the run that already exists.", 7),
+               "Sending the same text twice returns the run that already exists. "
+               "A file that is not a readable PDF is logged and the person gets a clear message.", 7),
         node("Invoice form", "n8n-nodes-base.formTrigger", 2.5, (0, 0), {
             "formTitle": "Send an invoice for approval",
             "formDescription": "Paste the invoice text or attach the PDF. "
