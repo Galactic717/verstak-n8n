@@ -126,3 +126,9 @@ def review_link(run_id):
     _, page = http("GET", f"{BASE}/webhook/review-inbox", headers=reviewer())
     for row in re.findall(r"<tr>(.*?)</tr>", page, re.S):
         if f"<td>{run_id}</td>" in row:
+            return re.search(r'href="([^"]+)"', row).group(1).replace("&amp;", "&")
+    return None
+
+
+def decide(url, decision, comment):
+    body, ctype = multipart({"field-1": json.dumps([decision]), "field-2": comment})
