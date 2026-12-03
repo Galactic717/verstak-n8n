@@ -495,6 +495,10 @@ def build_register(process_id):
             "orderBy": True, "orderByColumn": "id", "orderByDirection": "ASC"}),
         node("Did this request win?", "n8n-nodes-base.if", 2.2, (1560, -160), {
             "conditions": conditions(cond(f"={{{{ $json.run_id === {saved}.run_id }}}}", "boolean", "true",
+                                          single=True)),
+            "options": {}}),
+        call_workflow("Start processing", (1780, -260), process_id, "process", {}, wait=False),
+        set_node("Outcome: new", (2000, -260), [
             assign("outcome", "new"),
             assign("run_id", "={{ $('Save the new run').first().json.run_id }}"),
             assign("status", "received"),
