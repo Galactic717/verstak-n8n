@@ -350,3 +350,6 @@ def build_process():
             "columns": columns({
                 "run_id": "={{ $('Check against the source').first().json.run_id }}",
                 "document_number": "={{ $('Check against the source').first().json.document_number }}",
+                "vendor": "={{ $('Check against the source').first().json.vendor }}",
+                "amount": "={{ $('Check against the source').first().json.amount }}",
+                "currency": "={{ $('Check against the source').first().json.currency }}",
