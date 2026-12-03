@@ -427,7 +427,7 @@ STATUS_BODY = (
 )
 
 
-def call_workflow(name, pos, target_id, target_key, inputs, wait=True):
+def call_workflow(name, pos, target_id, target_key, inputs, wait=True, **extra):
     schema = [{"id": k, "displayName": k, "required": False, "defaultMatch": False, "display": True,
                "canBeUsedToMatch": True, "type": "string", "removed": False} for k in inputs]
     return node(name, "n8n-nodes-base.executeWorkflow", 1.2, pos, {
