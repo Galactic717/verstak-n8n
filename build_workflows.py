@@ -158,3 +158,9 @@ def workflow(name, nodes, connections, error_workflow=None):
                 "timezone": "Europe/Kyiv"}
     if error_workflow:
         settings["errorWorkflow"] = error_workflow
+    return {"name": name, "nodes": apply_layout(nodes), "connections": connections, "settings": settings}
+
+
+# ---------------------------------------------------------------- error log
+def build_errors():
+    nodes = [
