@@ -8,12 +8,12 @@
       "typeVersion": 1,
       "position": [
         -80,
-        -340
+        -480
       ],
       "parameters": {
-        "content": "## Invoice form\nPeople paste the invoice text or attach a PDF, and n8n reads the PDF text. The shared step registers the run, then the page shows its id. Sending the same text twice returns the run that already exists.",
+        "content": "## Invoice form\nPeople paste the invoice text or attach a PDF, and n8n reads the PDF text. The shared step registers the run, then the page shows its id. Sending the same text twice returns the run that already exists. A file that is not a readable PDF is logged and the person gets a clear message.",
         "width": 1720,
-        "height": 660,
+        "height": 800,
         "color": 7
       }
     },
@@ -103,7 +103,112 @@
         "options": {
           "joinPages": true
         }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "baade6c6-ed05-55ad-b02f-ed75e40b0b79",
+      "name": "Log the unreadable PDF",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        -280
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "value": "b70FGEC0eoSYgO2P",
+          "mode": "list",
+          "cachedResultName": "pipeline_errors",
+          "cachedResultUrl": "/projects/Mq3o22OZHPj8KdI1/datatables/b70FGEC0eoSYgO2P"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "at": "={{ $now.toISO() }}",
+            "workflow": "={{ $workflow.name }}",
+            "node": "Read text from the PDF",
+            "message": "={{ String($json.error?.message ?? $json.error ?? 'unreadable PDF') }}",
+            "execution_url": "={{ '/workflow/' + $workflow.id + '/executions/' + $execution.id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "at",
+              "displayName": "at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "workflow",
+              "displayName": "workflow",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "node",
+              "displayName": "node",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "execution_url",
+              "displayName": "execution_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
       }
+    },
+    {
+      "id": "a358edd6-93dd-5ef1-9b98-3d61b960ea0e",
+      "name": "Explain the PDF problem",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        960,
+        -280
+      ],
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "Could not read the PDF",
+        "completionMessage": "The file is not a readable PDF. Paste the invoice text or upload the original PDF.",
+        "options": {}
+      },
+      "webhookId": "d8f85d09-7610-53bf-8558-d075399a8b8c"
     },
     {
       "id": "b4056e68-efdb-574a-a136-b0ea5966f2d3",
@@ -298,6 +403,24 @@
         [
           {
             "node": "Collect the text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log the unreadable PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log the unreadable PDF": {
+      "main": [
+        [
+          {
+            "node": "Explain the PDF problem",
             "type": "main",
             "index": 0
           }
