@@ -268,6 +268,10 @@ EXTRACT_PROMPT = (
     "If a value is not written in the text, use null for it. Never invent a value."
 )
 
+# Every field is required but may be null. With optional fields a correct "not in the text" answer (null)
+# fails the output parser, and n8n's retry prompt no longer contains the invoice, so the model makes values up.
+EXTRACT_FIELDS = [
+
 REVIEW_HTML = (
     "=<table style=\"width:100%;border-collapse:collapse;font-size:15px\">"
     "<tr><td>Document</td><td><b>{{ $json.document_number }}</b></td></tr>"
