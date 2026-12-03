@@ -654,3 +654,7 @@ def upsert(wf, existing):
 
 
 def build_all(ids):
+    """All five workflows in deploy order. ids maps workflow keys to n8n workflow ids."""
+    return {
+        "errors": build_errors(),
+        "process": workflow(NAMES["process"], *build_process(), error_workflow=ids["errors"]),
