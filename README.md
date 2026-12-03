@@ -85,3 +85,13 @@ One extraction takes about 1.5 s with thinking turned off.
 | Reviewer rejects | Run `rejected`, nothing written to `invoice_cases` |
 | Model server stopped | Run `failed` with "Connection error." |
 
+Automated tests run in CI: the workflow structure, the exports matching the builder, and the source check on seven cases.
+
+```bash
+python -m unittest discover -s tests
+node --test tests/
+```
+
+## Run it yourself
+
+You need a self-hosted n8n (2.50 or newer) and any OpenAI-compatible model server.
