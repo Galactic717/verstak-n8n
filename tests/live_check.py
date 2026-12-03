@@ -279,3 +279,8 @@ def main():
     @check("Source check", "Invoice without an amount is sent back, not guessed")
     def _():
         text = f"Привіт! Рахунок NA-{STAMP} від ФОП Коваленко за консультації, сума як у договорі."
+        _, answer = submit(text, key=f"noamount-{STAMP}")
+        body = wait_for(answer["run_id"])
+        assert body.get("status") == "needs_correction" and "no amount" in (body.get("error") or ""), body
+        return f"needs_correction: {body.get('error')}"
+
