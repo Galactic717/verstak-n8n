@@ -381,3 +381,5 @@ def build_process():
 
 # ---------------------------------------------------------------- reviewer inbox + status
 INBOX_JS = r"""// Why Code: loops over the waiting runs and HTML-escapes text that came from users and the model.
+const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const runs = $input.all().map((i) => i.json).filter((r) => r.run_id);
