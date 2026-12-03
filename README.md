@@ -101,3 +101,6 @@ With llama.cpp, thinking is turned off through the model node's extra body: `{"c
    - `invoice_runs`: run_id, status, channel, idempotency_key, fingerprint, source_text, document_number, vendor, amount (number), currency, due_date, checks, review_url, reviewer_comment, error
    - `invoice_cases`: run_id, document_number, vendor, amount (number), currency, due_date, approved_at (date), reviewer_comment
    - `pipeline_errors`: at (date), workflow, node, message, execution_url
+2. Create three credentials: OpenAI API with the base URL of your model server, Header Auth `X-Intake-Key` for the API,
+   and Basic Auth for the reviewer.
+3. Either import the files from `workflows/` in this order: errors, process, register, api, form, then pick your tables
