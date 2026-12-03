@@ -58,3 +58,13 @@ The model returned `18000`, which is not written anywhere in the text, so the ru
   <img src="docs/10-reviewer-form.png" width="45%" alt="Approval form">
 </p>
 
+![Form result](docs/08-form-result.png)
+
+![Reviewer inbox](docs/09-review-inbox.png)
+
+**Data table** with the runs from the tests below.
+
+![invoice_runs table](docs/11-runs-table.png)
+
+## Tested on a live instance
+
