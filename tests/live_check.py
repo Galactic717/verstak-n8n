@@ -417,3 +417,12 @@ def report():
         lines.append(f"| {i} | {area} | {name} | {'pass' if ok else '**fail**'} | {detail} | {seconds:.1f} s |")
     out = ROOT / "docs" / ("live-check-model-down.md" if "--model-down" in sys.argv else "live-check.md")
     out.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    print(f"\n{passed}/{len(RESULTS)} passed, report: {out.relative_to(ROOT)}")
+    return passed == len(RESULTS)
+
+
+if __name__ == "__main__":
+    if not API_KEY:
+        sys.exit("Set N8N_API_KEY first.")
+    main()
+    sys.exit(0 if report() else 1)
