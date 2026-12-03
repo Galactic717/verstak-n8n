@@ -299,3 +299,6 @@ def build_process():
                  "description": "Company or person that issued the invoice"},
                 {"name": "amount", "type": "number", "required": False,
                  "description": "Total amount to pay as written in the text"},
+                {"name": "currency", "type": "string", "required": False,
+                 "description": "Currency as ISO 4217 code: UAH, USD or EUR"},
+                {"name": "due_date", "type": "string", "required": False,
