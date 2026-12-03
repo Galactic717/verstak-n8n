@@ -68,6 +68,7 @@ LAYOUT = {
     # form
     "Note: form": (-80, -480, 1720, 800),
     "Invoice form": (0, 0), "PDF attached?": (240, 0), "Read text from the PDF": (480, -120),
+    "Log the unreadable PDF": (720, -280), "Explain the PDF problem": (960, -280),
     "Collect the text": (720, 0), "Any text?": (960, 0), "Show the result": (1440, -100),
     "Ask for the text": (1200, 140),
     # errors
