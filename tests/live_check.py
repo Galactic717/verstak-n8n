@@ -105,3 +105,11 @@ def submit_form(text="", pdf=None):
         title = re.search(r"<h1>([^<]*)</h1>", page)
         if title and "form-waiting" not in page[:50]:
             message = re.search(r"<p[^>]*>([^<]*run-\d+[^<]*|[^<]{20,})</p>", page)
+            return title.group(1).strip(), (message.group(1).strip() if message else "")
+        time.sleep(1)
+    return None, answer[:200]
+
+
+def table_rows(name, **match):
+    tables = {t["name"]: t["id"] for t in n8n_api("GET", "/data-tables")["data"]}
+    rows, cursor = [], None
