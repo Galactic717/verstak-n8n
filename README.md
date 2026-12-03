@@ -17,7 +17,8 @@ and nothing is recorded until a person approves it.
 - A local Gemma 4 12B (llama.cpp, OpenAI-compatible API) pulls out the number, vendor, amount, currency and due date.
 - A check step looks for the number, amount and currency in the original text. If one is missing, the run stops as `needs_correction` and never reaches a reviewer.
 - The run then waits on an approval form behind a reviewer login. Only an approved run is written to `invoice_cases`, once per run.
-- A repeated request returns the run that already exists, and the same key with different text gets `409`.
+- A repeated request returns the run that already exists, the same key with different text gets `409`,
+  and eight parallel requests with one new key still create a single run.
 - A reviewer inbox page lists runs waiting for approval, and a status endpoint shows any run to the client that sent it.
 - If the model is down, the run is marked `failed` with the error instead of hanging. Unexpected errors go to an error log table.
 
