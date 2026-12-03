@@ -548,3 +548,9 @@ def build_api(register_id):
         node("Render the inbox page", "n8n-nodes-base.code", 2, (440, 700), {"jsCode": INBOX_JS},
              notes="Why Code: loops over rows and escapes user and model text for HTML."),
         node("Send the page", "n8n-nodes-base.respondToWebhook", 1.4, (660, 700), {
+            "respondWith": "text", "responseBody": "={{ $json.html }}",
+            "options": {"responseHeaders": {"entries": [
+                {"name": "Content-Type", "value": "text/html; charset=utf-8"}]}}}),
+    ]
+    c = {}
+    link(c, "POST /invoice-intake", "Read the request")
