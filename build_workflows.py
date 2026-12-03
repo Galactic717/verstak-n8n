@@ -635,3 +635,11 @@ def api(method, path, body=None):
     try:
         with urllib.request.urlopen(req) as r:
             return json.load(r)
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"{method} {path} -> {e.code}: {e.read().decode()[:800]}")
+
+
+def upsert(wf, existing):
+    wid = existing.get(wf["name"])
+    if wid:
+        api("POST", f"/workflows/{wid}/deactivate")
