@@ -33,3 +33,10 @@ MODEL = "gemma-4-12b-it-Q8_0"
 
 NAMES = {
     "errors": "Invoice pipeline · error log",
+    "process": "Invoice processing · extract, verify, approve",
+    "register": "Invoice intake · register run (shared)",
+    "api": "Invoice API · intake, status, reviewer inbox",
+    "form": "Invoice form · paste text or upload PDF",
+}
+
+
