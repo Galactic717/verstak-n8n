@@ -58,6 +58,10 @@ that arrive with the same new key at the same moment.
 
 ![Form workflow](docs/06-form-workflow.png)
 
+**Error log:** unexpected failures from every workflow, plus clean-up of a run that never started.
+
+![Error log workflow](docs/12-error-workflow.png)
+
 **What people see:** the form with a PDF, the result page, the reviewer inbox and the approval form.
 
 <p>
