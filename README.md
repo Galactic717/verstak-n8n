@@ -78,3 +78,6 @@ One extraction takes about 1.5 s with thinking turned off.
 | Same key, different text | `409` |
 | No `Idempotency-Key` | `400` |
 | PDF through the form | Text read from the PDF, fields extracted, run waits for approval |
+| Amount written only in words | Model returned 18000, check failed, `needs_correction` |
+| No amount in the text | `needs_correction` with "no amount; no currency" |
+| English invoice, `$1,250.50` | `1250.5 USD`, all checks passed |
