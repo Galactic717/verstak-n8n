@@ -383,3 +383,5 @@ def build_process():
 INBOX_JS = r"""// Why Code: loops over the waiting runs and HTML-escapes text that came from users and the model.
 const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const runs = $input.all().map((i) => i.json).filter((r) => r.run_id);
+const rows = runs.map((r) => `<tr><td>${esc(r.run_id)}</td><td>${esc(r.document_number)}</td><td>${esc(r.vendor)}</td>`
+  + `<td style="text-align:right">${esc(Number(r.amount).toLocaleString('uk-UA', { minimumFractionDigits: 2 }))} ${esc(r.currency)}</td><td>${esc(r.due_date)}</td>`
