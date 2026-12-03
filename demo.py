@@ -44,3 +44,7 @@ def main():
         print(*call("GET", f"{BASE}/webhook/invoice-runs?run_id={args[0]}", headers={"X-Intake-Key": ENV["INTAKE_KEY"]}))
     elif cmd == "inbox":
         code, html = call("GET", f"{BASE}/webhook/review-inbox", headers=basic())
+        print(code, re.findall(r"<td>(run-\d+)</td>.*?href=\"([^\"]+)\"", html))
+    elif cmd == "decide":
+        url, decision, *comment = args
+        # Same fields the browser sends: the radio group as a JSON list, the comment as text.
