@@ -321,3 +321,6 @@ def build_process():
             "conditions": conditions(cond("={{ $json.verified }}", "boolean", "true", single=True)),
             "options": {}}),
         run_update("Save fields, wait for reviewer", (1220, -180), {
+            "status": "waiting_approval", **fields, "review_url": "={{ $execution.resumeFormUrl }}"}),
+        run_update("Mark needs correction", (1220, 60), {
+            "status": "needs_correction", **fields,
