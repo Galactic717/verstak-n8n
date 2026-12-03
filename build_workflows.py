@@ -602,3 +602,5 @@ def build_form(register_id):
             "channel": "form", "idempotency_key": "", "text": "={{ $json.text }}"}),
         node("Show the result", "n8n-nodes-base.form", 1, (1320, -120), {
             "operation": "completion", "respondWith": "text",
+            "completionTitle": "={{ $json.outcome === 'new' ? 'Invoice received' : 'Already sent' }}",
+            "completionMessage": "={{ $json.outcome === 'new' ? 'Run ' + $json.run_id + ' is being checked and "
