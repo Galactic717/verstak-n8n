@@ -660,3 +660,10 @@ def build_all(ids):
         "process": workflow(NAMES["process"], *build_process(), error_workflow=ids["errors"]),
         "register": workflow(NAMES["register"], *build_register(ids["process"]), error_workflow=ids["errors"]),
         "api": workflow(NAMES["api"], *build_api(ids["register"]), error_workflow=ids["errors"]),
+        "form": workflow(NAMES["form"], *build_form(ids["register"]), error_workflow=ids["errors"]),
+    }
+
+
+def main():
+    if "--deploy" not in sys.argv:
+        for key, wf in build_all({k: f"<{k}-id>" for k in NAMES}).items():
