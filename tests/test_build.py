@@ -38,3 +38,9 @@ class WorkflowBuildTest(unittest.TestCase):
 
     def test_node_names_are_unique(self):
         for key, wf in self.workflows.items():
+            names = [n["name"] for n in wf["nodes"]]
+            self.assertEqual(len(names), len(set(names)), key)
+
+    def test_code_nodes_say_why_they_exist(self):
+        for wf in self.workflows.values():
+            for node in wf["nodes"]:
