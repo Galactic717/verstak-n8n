@@ -54,3 +54,9 @@ def reviewer():
 
 
 def submit(text, key=None, intake_key=True):
+    headers = {"Content-Type": "application/json"}
+    if intake_key:
+        headers["X-Intake-Key"] = ENV["INTAKE_KEY"]
+    if key:
+        headers["Idempotency-Key"] = key
+    status, body = http("POST", f"{BASE}/webhook/invoice-intake", json.dumps({"text": text}).encode(), headers)
