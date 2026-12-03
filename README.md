@@ -79,6 +79,8 @@ that arrive with the same new key at the same moment.
 
 ## Verified on a live instance
 
+[`tests/live_check.py`](tests/live_check.py) runs every scenario against a running n8n and writes a report.
+On n8n 2.50.6 with Gemma 4 12B Q8_0 in llama.cpp (RTX 5080), 3 December 2026:
 
 | Case | Result |
 | --- | --- |
