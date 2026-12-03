@@ -584,3 +584,7 @@ def build_form(register_id):
                  "multipleFiles": False, "acceptFileTypes": ".pdf"},
             ]},
             "options": {"path": "submit-invoice", "buttonLabel": "Send for approval",
+                        "appendAttribution": False}},
+            webhookId=uid("invoice-form")),
+        node("PDF attached?", "n8n-nodes-base.if", 2.2, (220, 0), {
+            "conditions": conditions(cond("={{ $binary.pdf !== undefined }}", "boolean", "true", single=True)),
