@@ -50,7 +50,7 @@ LAYOUT = {
     "Mark needs correction": (1300, 160), "Reviewer decision": (1540, -100), "Approved?": (1780, -100),
     "Record the approved case": (2020, -160), "Mark approved": (2260, -160), "Mark rejected": (2020, 60),
     # register
-    "Note: register": (-80, -340, 1960, 720),
+    "Note: register": (-80, -520, 2480, 920),
     "When a channel registers a run": (0, 0), "SHA-256 of the text": (240, 0),
     "Resolve the idempotency key": (480, 0), "Find a run with this key": (720, 0),
     "New, repeat or conflict?": (960, 0), "Save the new run": (1220, -160), "Start processing": (1460, -160),
