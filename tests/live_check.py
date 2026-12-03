@@ -101,3 +101,7 @@ def submit_form(text="", pdf=None):
     for _ in range(60):
         if not url:
             break
+        _, page = http("GET", url)
+        title = re.search(r"<h1>([^<]*)</h1>", page)
+        if title and "form-waiting" not in page[:50]:
+            message = re.search(r"<p[^>]*>([^<]*run-\d+[^<]*|[^<]{20,})</p>", page)
