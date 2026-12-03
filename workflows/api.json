@@ -1,0 +1,534 @@
+{
+  "name": "Invoice API · intake, status, reviewer inbox",
+  "nodes": [
+    {
+      "id": "231bec04-d23c-5987-986a-de91067c819b",
+      "name": "Note: intake",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -300
+      ],
+      "parameters": {
+        "content": "## POST /webhook/invoice-intake\nJSON `{\"text\": ...}` with an `Idempotency-Key` header and the intake key. 202 for a new run, 200 for a repeat of the same request, 409 when the key was used for different text, 400 without a key or text.",
+        "width": 1240,
+        "height": 560,
+        "color": 7
+      }
+    },
+    {
+      "id": "7dd5a7dd-14db-5dd6-9647-92f03bf4ee55",
+      "name": "Note: status",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        300
+      ],
+      "parameters": {
+        "content": "## GET /webhook/invoice-runs?run_id=...\nRun status and extracted fields for the API client that submitted it (intake key).",
+        "width": 1240,
+        "height": 300,
+        "color": 7
+      }
+    },
+    {
+      "id": "422f98b5-2448-5f5d-aa4c-9c735fbc286a",
+      "name": "Note: inbox",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        640
+      ],
+      "parameters": {
+        "content": "## GET /webhook/review-inbox\nReviewer page behind basic auth: runs waiting for approval, each with a link to its approval form.",
+        "width": 1240,
+        "height": 300,
+        "color": 4
+      }
+    },
+    {
+      "id": "70752de1-d68b-5d19-8d1b-2f11a6940a44",
+      "name": "POST /invoice-intake",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "invoice-intake",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "0D4AG37hRaK6bPwb",
+          "name": "Invoice intake key"
+        }
+      },
+      "webhookId": "5da34dc9-2be7-511a-84eb-9840bc628f9d"
+    },
+    {
+      "id": "2e7373e1-f565-5ba8-9c9e-1b1951143d1c",
+      "name": "Read the request",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f0a9f797-0c02-546f-9f8c-e07fd17486de",
+              "name": "idempotency_key",
+              "value": "={{ $json.headers['idempotency-key'] ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "f1a52416-68a3-58b1-9ac2-348d5ca10b2c",
+              "name": "text",
+              "value": "={{ String($json.body?.text ?? '').trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "33bc1302-1304-54c3-846f-da1629875427",
+      "name": "Key and text present?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "77a65368-ebfa-5131-a71a-cefdc156d437",
+              "leftValue": "={{ $json.idempotency_key }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "2834d448-7bb2-56c6-84bc-19d685eacaca",
+              "leftValue": "={{ $json.text }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "fd2c49a9-0373-520a-92d5-feee0e352320",
+      "name": "Register the run",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        740,
+        -80
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "Rzke5yONoZMCsOF7",
+          "mode": "list",
+          "cachedResultName": "Invoice intake · register run (shared)"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "channel": "api",
+            "idempotency_key": "={{ $json.idempotency_key }}",
+            "text": "={{ $json.text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "channel",
+              "displayName": "channel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "idempotency_key",
+              "displayName": "idempotency_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "text",
+              "displayName": "text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "29b7d9d2-0514-5204-b2b4-b47a68b2ce4f",
+      "name": "Reply to the client",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        980,
+        -80
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.outcome === 'conflict' ? { error: 'Idempotency-Key was already used for a different request', run_id: $json.run_id } : { run_id: $json.run_id, status: $json.status, duplicate: $json.outcome === 'repeat', status_url: '/webhook/invoice-runs?run_id=' + $json.run_id } }}",
+        "options": {
+          "responseCode": "={{ ({ new: 202, repeat: 200, conflict: 409 })[$json.outcome] }}"
+        }
+      }
+    },
+    {
+      "id": "05fae3b8-7b8f-5b1a-8e40-b8a6fa4ffd79",
+      "name": "400 bad request",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        740,
+        120
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"error\": \"Send JSON {\\\"text\\\": ...} with an Idempotency-Key header\"\n}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "0435bd0f-db0d-5eda-92fb-b10ac91ea7cb",
+      "name": "GET /invoice-runs",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        440
+      ],
+      "parameters": {
+        "path": "invoice-runs",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "0D4AG37hRaK6bPwb",
+          "name": "Invoice intake key"
+        }
+      },
+      "webhookId": "ca783eac-21fe-5279-8f53-897d81060c28"
+    },
+    {
+      "id": "27f2cfd2-0581-5c53-bdf2-83c3b0ffef58",
+      "name": "Look up the run",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        440
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "fa1BIN4QZdp3ouZM",
+          "mode": "list",
+          "cachedResultName": "invoice_runs",
+          "cachedResultUrl": "/projects/Mq3o22OZHPj8KdI1/datatables/fa1BIN4QZdp3ouZM"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "run_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.query.run_id }}"
+            }
+          ]
+        },
+        "limit": 1
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "223337f3-2626-5c56-b925-28db34c3a83e",
+      "name": "Reply with the status",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        480,
+        440
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.run_id ? { run_id: $json.run_id, status: $json.status, document_number: $json.document_number, vendor: $json.vendor, amount: $json.amount, currency: $json.currency, due_date: $json.due_date, checks: $json.checks ? JSON.parse($json.checks) : null, error: $json.error } : { error: 'run not found' } }}",
+        "options": {
+          "responseCode": "={{ $json.run_id ? 200 : 404 }}"
+        }
+      }
+    },
+    {
+      "id": "3f3bdeab-d3a9-599d-ac49-a44be44fdb7e",
+      "name": "GET /review-inbox",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        780
+      ],
+      "parameters": {
+        "path": "review-inbox",
+        "authentication": "basicAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "hklPFsoOqtgUKHAo",
+          "name": "Reviewer inbox login"
+        }
+      },
+      "webhookId": "8bddd7c6-7238-5814-afc6-06b9bf2f8ac2"
+    },
+    {
+      "id": "86b0a9fe-00ab-5ed9-9f90-ea27a6802c0b",
+      "name": "Runs waiting for review",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        780
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "fa1BIN4QZdp3ouZM",
+          "mode": "list",
+          "cachedResultName": "invoice_runs",
+          "cachedResultUrl": "/projects/Mq3o22OZHPj8KdI1/datatables/fa1BIN4QZdp3ouZM"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "status",
+              "condition": "eq",
+              "keyValue": "waiting_approval"
+            }
+          ]
+        },
+        "returnAll": true,
+        "orderBy": true,
+        "orderByColumn": "createdAt",
+        "orderByDirection": "DESC"
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "02bbade8-768d-5b29-81cb-0bd2b0ffc531",
+      "name": "Render the inbox page",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        780
+      ],
+      "parameters": {
+        "jsCode": "// Why Code: loops over the waiting runs and HTML-escapes text that came from users and the model.\nconst esc = (v) => String(v ?? '').replace(/[&<>\"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]));\nconst runs = $input.all().map((i) => i.json).filter((r) => r.run_id);\nconst rows = runs.map((r) => `<tr><td>${esc(r.run_id)}</td><td>${esc(r.document_number)}</td><td>${esc(r.vendor)}</td>`\n  + `<td style=\"text-align:right\">${esc(Number(r.amount).toLocaleString('uk-UA', { minimumFractionDigits: 2 }))} ${esc(r.currency)}</td><td>${esc(r.due_date)}</td>`\n  + `<td><a href=\"${esc(r.review_url)}\">Review</a></td></tr>`).join('');\nconst html = `<!doctype html><html><head><meta charset=\"utf-8\"><title>Invoices waiting for review</title>\n<style>body{font-family:system-ui,sans-serif;margin:40px;color:#222}table{border-collapse:collapse;width:100%}\ntd,th{border-bottom:1px solid #ddd;padding:10px;text-align:left}th{background:#f4f4f6}a{color:#ff6d5a;font-weight:600}</style></head>\n<body><h1>Invoices waiting for review</h1><p>${runs.length} waiting</p>\n<table><tr><th>Run</th><th>Number</th><th>Vendor</th><th>Amount</th><th>Due</th><th></th></tr>\n${rows || '<tr><td colspan=\"6\">Nothing to review</td></tr>'}</table></body></html>`;\nreturn [{ json: { html } }];\n"
+      },
+      "notes": "Why Code: loops over rows and escapes user and model text for HTML."
+    },
+    {
+      "id": "38705a20-f8c9-5901-b3e2-d77eaab79cfe",
+      "name": "Send the page",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        720,
+        780
+      ],
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.html }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "POST /invoice-intake": {
+      "main": [
+        [
+          {
+            "node": "Read the request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the request": {
+      "main": [
+        [
+          {
+            "node": "Key and text present?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Key and text present?": {
+      "main": [
+        [
+          {
+            "node": "Register the run",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "400 bad request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Register the run": {
+      "main": [
+        [
+          {
+            "node": "Reply to the client",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET /invoice-runs": {
+      "main": [
+        [
+          {
+            "node": "Look up the run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Look up the run": {
+      "main": [
+        [
+          {
+            "node": "Reply with the status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET /review-inbox": {
+      "main": [
+        [
+          {
+            "node": "Runs waiting for review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Runs waiting for review": {
+      "main": [
+        [
+          {
+            "node": "Render the inbox page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render the inbox page": {
+      "main": [
+        [
+          {
+            "node": "Send the page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all",
+    "timezone": "Europe/Kyiv",
+    "errorWorkflow": "8KAJ23SvI7gR2IwJ"
+  }
+}
