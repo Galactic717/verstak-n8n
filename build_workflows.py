@@ -270,3 +270,9 @@ def run_update(name, pos, values):
 
 def build_process():
     fields = {
+        "document_number": "={{ $json.document_number }}",
+        "vendor": "={{ $json.vendor }}",
+        "amount": "={{ $json.amount }}",
+        "currency": "={{ $json.currency }}",
+        "due_date": "={{ $json.due_date }}",
+        "checks": "={{ JSON.stringify($json.checks) }}",
