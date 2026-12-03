@@ -48,3 +48,6 @@ def main():
     elif cmd == "decide":
         url, decision, *comment = args
         # Same fields the browser sends: the radio group as a JSON list, the comment as text.
+        fields = {"field-1": json.dumps([decision]), "field-2": " ".join(comment)}
+        boundary = "----demo" + "x" * 16
+        body = "".join(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n"
