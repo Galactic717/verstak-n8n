@@ -260,3 +260,7 @@ def main():
         assert all(body["checks"].values()), body["checks"]
         return f"UA-{STAMP}, 18450 UAH, due {body['due_date']}"
 
+    @check("Extraction", "English invoice with $1,250.50 is read as 1250.5 USD")
+    def _():
+        status, answer = submit(EN, key=f"en-{STAMP}")
+        body = wait_for(answer["run_id"])
