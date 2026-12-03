@@ -34,3 +34,8 @@ which also deploys them through the n8n API.
 
 **Processing:** extraction with a local model, the source check, then human approval.
 
+![Processing workflow](docs/02-processing-workflow.png)
+
+**The check in action.** The text said "вісімнадцять тисяч гривень" (eighteen thousand hryvnias in words).
+The model returned `18000`, which is not written anywhere in the text, so the run did not go to a reviewer.
+
