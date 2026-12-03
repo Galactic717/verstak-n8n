@@ -313,3 +313,7 @@ def build_process():
                         "extraBody": "{\n  \"chat_template_kwargs\": {\"enable_thinking\": false}\n}"}},
             credentials=CREDS["llm"]),
         node("Check against the source", "n8n-nodes-base.code", 2, (720, -100), {"jsCode": VERIFY_JS},
+             notes="Why Code: number and currency formats need normalising before the comparison."),
+        run_update("Mark extraction failed", (720, 140), {
+            "status": "failed",
+            "error": "={{ String($json.error?.message ?? $json.error ?? 'extraction failed') }}"}),
