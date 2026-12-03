@@ -60,3 +60,6 @@ class WorkflowBuildTest(unittest.TestCase):
     def test_only_an_approved_run_reaches_the_cases_table(self):
         wf = self.workflows["process"]
         approved = wf["connections"]["Approved?"]["main"]
+        self.assertEqual([t["node"] for t in approved[0]], ["Record the approved case"])
+        self.assertEqual([t["node"] for t in approved[1]], ["Mark rejected"])
+        checked = wf["connections"]["All key fields found?"]["main"]
