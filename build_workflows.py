@@ -286,3 +286,6 @@ def build_process():
         sticky("Note: approve", (960, -260), (1000, 620),
                "## 2. Human approval\nThe run pauses on a form protected by the reviewer login. "
                "Only an approved run is written to `invoice_cases`, and the upsert by run_id keeps it to one row.", 4),
+        node("When intake starts a run", "n8n-nodes-base.executeWorkflowTrigger", 1.1, (0, 0),
+             {"inputSource": "passthrough"}),
+        run_update("Mark as extracting", (220, 0), {"status": "extracting"}),
