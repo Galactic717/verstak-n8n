@@ -345,3 +345,7 @@ def main():
         time.sleep(2)
         body = run_status(state["ua"])[1]
         cases = table_rows("invoice_cases", run_id=state["ua"])
+        assert body["status"] == "approved" and len(cases) == 1 and cases[0]["reviewer_comment"] == "Live check approval", \
+            f"{body['status']}, cases {len(cases)}"
+        return f"{state['ua']} approved, 1 case, {cases[0]['amount']} {cases[0]['currency']}"
+
