@@ -533,6 +533,8 @@ def build_register(process_id):
     link(c, "Did this request win?", "Start processing", 0)
     link(c, "Did this request win?", "Remove the duplicate row", 1)
     link(c, "Start processing", "Outcome: new")
+    link(c, "Remove the duplicate row", "Answer with the first run")
+    link(c, "Answer with the first run", "New, repeat or conflict?")
     return nodes, c
 
 
