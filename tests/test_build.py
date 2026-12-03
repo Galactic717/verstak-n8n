@@ -32,3 +32,9 @@ class WorkflowBuildTest(unittest.TestCase):
             for source, kinds in wf["connections"].items():
                 self.assertIn(source, names, f"{key}: unknown source {source}")
                 for outputs in kinds.values():
+                    for output in outputs:
+                        for target in output:
+                            self.assertIn(target["node"], names, f"{key}: unknown target {target['node']}")
+
+    def test_node_names_are_unique(self):
+        for key, wf in self.workflows.items():
