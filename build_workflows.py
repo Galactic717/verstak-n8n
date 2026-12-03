@@ -216,3 +216,7 @@ if (!checks.amount) problems.push(amount === null ? 'no amount' : `amount ${amou
 
 const rawCurrency = squash(found.currency);
 const currency = Object.keys(CURRENCIES).find((code) => code === rawCurrency
+  || CURRENCIES[code].some((word) => rawCurrency.startsWith(word))) ?? null;
+checks.currency = !!currency && CURRENCIES[currency].some((word) => upperText.includes(word));
+if (!checks.currency) problems.push(found.currency ? `currency ${found.currency} is not in the text` : 'no currency');
+
