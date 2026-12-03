@@ -378,3 +378,6 @@ def build_process():
     link(c, "Record the approved case", "Mark approved")
     return nodes, c
 
+
+# ---------------------------------------------------------------- reviewer inbox + status
+INBOX_JS = r"""// Why Code: loops over the waiting runs and HTML-escapes text that came from users and the model.
