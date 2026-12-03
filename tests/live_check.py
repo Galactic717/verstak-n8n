@@ -60,3 +60,11 @@ def submit(text, key=None, intake_key=True):
     if key:
         headers["Idempotency-Key"] = key
     status, body = http("POST", f"{BASE}/webhook/invoice-intake", json.dumps({"text": text}).encode(), headers)
+    try:
+        return status, json.loads(body)
+    except ValueError:
+        return status, {"raw": body[:200]}
+
+
+def run_status(run_id):
+    status, body = http("GET", f"{BASE}/webhook/invoice-runs?run_id={run_id}", headers={"X-Intake-Key": ENV["INTAKE_KEY"]})
