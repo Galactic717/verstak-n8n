@@ -677,3 +677,9 @@ def main():
         wf = build_all(ids)[key]
         ids[key] = upsert(wf, existing)
         text = json.dumps(wf, ensure_ascii=False, indent=2) + "\n"
+        (OUT / f"{key}.json").write_text(text, encoding="utf-8")
+        print(f"{key}: {ids[key]}")
+
+
+if __name__ == "__main__":
+    main()
