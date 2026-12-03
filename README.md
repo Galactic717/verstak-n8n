@@ -22,3 +22,5 @@ and nothing is recorded until a person approves it.
 | Workflow | Nodes | What it is for |
 | --- | ---: | --- |
 | [Invoice API](workflows/api.json) | 13 | `POST /webhook/invoice-intake`, `GET /webhook/invoice-runs?run_id=...`, `GET /webhook/review-inbox` |
+| [Invoice form](workflows/form.json) | 8 | Form with a text field and a PDF upload, PDF text extraction, result page |
+| [Register run](workflows/register.json) | 10 | Shared sub-workflow: SHA-256 of the text, idempotency lookup, new / repeat / conflict |
