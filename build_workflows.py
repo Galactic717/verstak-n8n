@@ -344,3 +344,6 @@ def build_process():
         node("Approved?", "n8n-nodes-base.if", 2.2, (1660, -180), {
             "conditions": conditions(cond("={{ $json.Decision }}", "string", "equals", "Approve")),
             "options": {}}),
+        node("Record the approved case", "n8n-nodes-base.dataTable", 1.1, (1880, -280), {
+            "resource": "row", "operation": "upsert", "dataTableId": table("invoice_cases"),
+            **where("run_id", "={{ $('Check against the source').first().json.run_id }}"),
