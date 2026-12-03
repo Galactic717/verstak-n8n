@@ -47,7 +47,8 @@ The model returned `18000`, which is not written anywhere in the text, so the ru
 
 ![Source check output](docs/03-guard-check.png)
 
-**Register run:** the shared idempotency step that the API and the form both call.
+**Register run:** the shared step that the API and the form both call. The upper branch handles two requests
+that arrive with the same new key at the same moment.
 
 ![Register run workflow](docs/04-register-run-workflow.png)
 
