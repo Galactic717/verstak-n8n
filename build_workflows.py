@@ -519,3 +519,6 @@ def build_api(register_id):
                 cond("={{ $json.text }}", "string", "notEmpty", single=True)),
             "options": {}}),
         call_workflow("Register the run", (740, -80), register_id, "register", {
+            "channel": "api", "idempotency_key": "={{ $json.idempotency_key }}", "text": "={{ $json.text }}"}),
+        node("Reply to the client", "n8n-nodes-base.respondToWebhook", 1.4, (900, -100), {
+            "respondWith": "json", "responseBody": HTTP_BODY,
