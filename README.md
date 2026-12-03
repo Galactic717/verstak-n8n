@@ -100,6 +100,8 @@ N8N_API_KEY=... N8N_VERSION=2.50.6 python tests/live_check.py --chaos
 
 - **Duplicate runs under load.** Eight parallel requests with one new key created three runs: n8n data tables have no
   unique key, so all of them passed the lookup. Now each request saves its row and reads the rows for that key again;
+  the lowest id wins and the others remove their row and answer with the winner.
+- **A run left half made.** When the processing workflow could not start, the run row stayed `received` forever and a
 
 ## Run it yourself
 
