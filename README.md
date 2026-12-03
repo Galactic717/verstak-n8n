@@ -113,3 +113,12 @@ N8N_API_KEY=... python build_workflows.py --deploy
 To send test requests, put `INTAKE_KEY`, `REVIEWER_USER` and `REVIEWER_PASSWORD` into `.env.local` and use [demo.py](demo.py):
 
 ```bash
+python demo.py submit invoice-0412 "Рахунок № INV-2026-0412 від ТОВ \"Світлопарк\" на 18 450,00 грн до 15.12.2026"
+python demo.py status run-3
+python demo.py inbox
+```
+
+The sample PDFs in `samples/` are made up for the demo.
+
+## Limits
+
