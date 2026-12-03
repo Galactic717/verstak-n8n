@@ -489,6 +489,9 @@ def build_register(process_id):
                 "fingerprint": f"={{{{ {resolved}.fingerprint }}}}",
                 "source_text": f"={{{{ {resolved}.text }}}}",
             })}),
+        node("First run with this key", "n8n-nodes-base.dataTable", 1.1, (1340, -160), {
+            "resource": "row", "operation": "get", "dataTableId": table("invoice_runs"),
+            **where("idempotency_key", f"={{{{ {resolved}.idempotency_key }}}}"), "limit": 1,
             assign("outcome", "new"),
             assign("run_id", "={{ $('Save the new run').first().json.run_id }}"),
             assign("status", "received"),
