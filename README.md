@@ -19,3 +19,6 @@ and nothing is recorded until a person approves it.
 
 ## Workflows
 
+| Workflow | Nodes | What it is for |
+| --- | ---: | --- |
+| [Invoice API](workflows/api.json) | 13 | `POST /webhook/invoice-intake`, `GET /webhook/invoice-runs?run_id=...`, `GET /webhook/review-inbox` |
