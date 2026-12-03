@@ -578,3 +578,5 @@ def build_form(register_id):
             "formDescription": "Paste the invoice text or attach the PDF. "
                                "A reviewer approves it before anything is recorded.",
             "formFields": {"values": [
+                {"fieldLabel": "Invoice text", "fieldName": "text", "fieldType": "textarea",
+                 "placeholder": "e.g. Invoice INV-2026-0412 from Svitlopark LLC, 18 450,00 UAH, due 15.12.2026"},
