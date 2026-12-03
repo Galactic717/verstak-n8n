@@ -59,3 +59,6 @@ LAYOUT = {
     "Note: intake": (-80, -300, 1240, 560), "Note: status": (-80, 300, 1240, 300),
     "Note: inbox": (-80, 640, 1240, 300),
     "POST /invoice-intake": (0, 0), "Read the request": (240, 0), "Key and text present?": (480, 0),
+    "Reply to the client": (980, -80), "400 bad request": (740, 120),
+    "GET /invoice-runs": (0, 440), "Look up the run": (240, 440), "Reply with the status": (480, 440),
+    "GET /review-inbox": (0, 780), "Runs waiting for review": (240, 780), "Render the inbox page": (480, 780),
