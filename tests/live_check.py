@@ -299,3 +299,8 @@ def main():
         assert title == "Already sent" and state["form_run"] in message, f"{title} {message}"
         return f"{title}: {state['form_run']}"
 
+    @check("Form", "PDF upload is read and the fields are extracted")
+    def _():
+        pdf = simple_pdf([f"INVOICE PDF-{STAMP}", "Vendor: Paperline LLC", "Total due: 3,150.00 USD",
+                          "Due date: 05.01.2027"])
+        title, message = submit_form(pdf=pdf)
