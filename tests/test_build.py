@@ -55,3 +55,8 @@ class WorkflowBuildTest(unittest.TestCase):
     def test_exports_match_the_builder(self):
         for key, wf in self.workflows.items():
             exported = json.loads((ROOT / "workflows" / f"{key}.json").read_text(encoding="utf-8"))
+            self.assertEqual(without_ids(exported), without_ids(wf), f"workflows/{key}.json is stale")
+
+    def test_only_an_approved_run_reaches_the_cases_table(self):
+        wf = self.workflows["process"]
+        approved = wf["connections"]["Approved?"]["main"]
