@@ -257,3 +257,9 @@ REVIEW_HTML = (
     "<tr><td>Checks</td><td>number, amount and currency were found in the original text</td></tr>"
     "</table>"
     "<p style=\"margin-top:16px;font-size:13px;color:#555\">Original text:<br>"
+    "{{ $('When intake starts a run').first().json.source_text.slice(0, 600).replace(/</g, '&lt;') }}</p>"
+)
+
+
+def run_update(name, pos, values):
+    return node(name, "n8n-nodes-base.dataTable", 1.1, pos, {
