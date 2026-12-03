@@ -531,3 +531,7 @@ def build_api(register_id):
             "path": "invoice-runs", "authentication": "headerAuth", "responseMode": "responseNode",
             "options": {}}, credentials=CREDS["intake"], webhookId=uid("invoice-runs-status")),
         node("Look up the run", "n8n-nodes-base.dataTable", 1.1, (220, 380), {
+            "resource": "row", "operation": "get", "dataTableId": table("invoice_runs"),
+            **where("run_id", "={{ $json.query.run_id }}"), "limit": 1},
+            alwaysOutputData=True),
+        node("Reply with the status", "n8n-nodes-base.respondToWebhook", 1.4, (440, 380), {
