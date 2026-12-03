@@ -499,3 +499,7 @@ def build_api(register_id):
                "## POST /webhook/invoice-intake\nJSON `{\"text\": ...}` with an `Idempotency-Key` header and the "
                "intake key. 202 for a new run, 200 for a repeat of the same request, 409 when the key was used "
                "for different text, 400 without a key or text.", 7),
+        sticky("Note: status", (-60, 260), (1360, 300),
+               "## GET /webhook/invoice-runs?run_id=...\nRun status and extracted fields for the API client "
+               "that submitted it (intake key).", 7),
+        sticky("Note: inbox", (-60, 580), (1360, 300),
