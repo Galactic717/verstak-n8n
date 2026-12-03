@@ -2,3 +2,10 @@
 
 python demo.py submit <key> <text>     POST /webhook/invoice-intake
 python demo.py status <run_id>         GET  /webhook/invoice-runs?run_id=<run_id>
+python demo.py inbox                   GET  /webhook/review-inbox (prints run ids and links)
+python demo.py decide <url> <Approve|Reject> [comment]   submit the reviewer form
+Secrets are read from .env.local (INTAKE_KEY, REVIEWER_USER, REVIEWER_PASSWORD).
+"""
+import base64
+import json
+import re
