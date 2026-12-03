@@ -2,6 +2,22 @@
   "name": "Invoice pipeline · error log",
   "nodes": [
     {
+      "id": "17a04abd-81bb-580a-96e4-30838416ea3f",
+      "name": "Note: errors",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -300
+      ],
+      "parameters": {
+        "content": "## Error log\nEvery invoice workflow reports unexpected failures here. The error is saved to `pipeline_errors`. If the shared register step failed, its run never started processing, so the run row (`run-` + execution id) is removed and a retry with the same key starts clean.",
+        "width": 1060,
+        "height": 480,
+        "color": 3
+      }
+    },
+    {
       "id": "ab893635-7492-58d8-8159-4414a2ce2e83",
       "name": "On any pipeline error",
       "type": "n8n-nodes-base.errorTrigger",
@@ -97,6 +113,72 @@
           "convertFieldsToString": false
         }
       }
+    },
+    {
+      "id": "d6e20f97-8c58-5cfc-aa21-82605d3e550b",
+      "name": "Did a run fail to start?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ee29f646-78a0-50ba-811c-41d3a25ee565",
+              "leftValue": "={{ $('On any pipeline error').first().json.workflow.name }}",
+              "rightValue": "Invoice intake · register run (shared)",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "8d501261-5262-54fb-91a0-eed4c6f7d32f",
+      "name": "Remove the run that did not start",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        -100
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "fa1BIN4QZdp3ouZM",
+          "mode": "list",
+          "cachedResultName": "invoice_runs",
+          "cachedResultUrl": "/projects/Mq3o22OZHPj8KdI1/datatables/fa1BIN4QZdp3ouZM"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "run_id",
+              "condition": "eq",
+              "keyValue": "={{ 'run-' + $('On any pipeline error').first().json.execution.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "alwaysOutputData": true
     }
   ],
   "connections": {
@@ -105,6 +187,28 @@
         [
           {
             "node": "Log the error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log the error": {
+      "main": [
+        [
+          {
+            "node": "Did a run fail to start?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Did a run fail to start?": {
+      "main": [
+        [
+          {
+            "node": "Remove the run that did not start",
             "type": "main",
             "index": 0
           }
