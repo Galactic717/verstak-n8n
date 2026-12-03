@@ -429,3 +429,7 @@ def build_register(process_id):
         node("SHA-256 of the text", "n8n-nodes-base.crypto", 2, (220, 0), {
             "action": "hash", "type": "SHA256", "value": "={{ $json.text }}",
             "dataPropertyName": "fingerprint"}),
+        set_node("Resolve the idempotency key", (440, 0), [
+            assign("idempotency_key", "={{ $json.idempotency_key || 'form-' + $json.fingerprint.slice(0, 32) }}"),
+        ], keep_other=True),
+        node("Find a run with this key", "n8n-nodes-base.dataTable", 1.1, (660, 0), {
