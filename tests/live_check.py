@@ -388,3 +388,9 @@ def main():
             after = len(table_rows("pipeline_errors"))
             assert first >= 500 and after > before and not leftover, \
                 f"HTTP {first}, error rows {before}->{after}, leftover runs {len(leftover)}"
+            status, retry = submit(f"Invoice CH-{STAMP} total 10,00 UAH", key=f"chaos-{STAMP}")
+            assert status == 202, f"retry got {status} {retry}"
+            return f"HTTP {first} first, {after - before} error row(s), run row removed, retry accepted with 202"
+
+
+def report():
