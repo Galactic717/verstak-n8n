@@ -85,6 +85,9 @@ class WorkflowBuildTest(unittest.TestCase):
         extractor = next(n for n in self.workflows["process"]["nodes"] if n["name"] == "Extract invoice fields")
         schema = json.loads(extractor["parameters"]["inputSchema"])
         self.assertEqual(sorted(schema["required"]), sorted(schema["properties"]))
+        for name, field in schema["properties"].items():
+            self.assertIn("null", field["type"], name)
+
 
 if __name__ == "__main__":
     unittest.main()
