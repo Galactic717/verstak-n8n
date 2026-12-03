@@ -147,3 +147,10 @@ def sticky(name, pos, size, content, color=7):
 
 def link(connections, src, dst, out=0, kind="main"):
     outs = connections.setdefault(src, {}).setdefault(kind, [])
+    while len(outs) <= out:
+        outs.append([])
+    outs[out].append({"node": dst, "type": kind, "index": 0})
+
+
+def workflow(name, nodes, connections, error_workflow=None):
+    settings = {"executionOrder": "v1", "saveManualExecutions": True,
