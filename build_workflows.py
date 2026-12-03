@@ -417,3 +417,5 @@ def build_register(process_id):
     resolved = "$('Resolve the idempotency key').first().json"
     nodes = [
         sticky("Note: register", (-60, -260), (1840, 660),
+               "## Shared step: register a run\nThe API and the form both call this sub-workflow. "
+               "The text is hashed with SHA-256: a repeated key with the same text returns the existing run, "
