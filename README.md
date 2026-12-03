@@ -127,3 +127,8 @@ The sample PDFs in `samples/` are made up for the demo.
   would do the same.
 - The check only proves that a value appears in the text. If a line item happens to have the same number as a wrong total,
   it passes, which is why the reviewer still sees the original text on the approval form.
+- The reviewer finds new runs on the inbox page. In a team setup a Slack or email node would send the link instead.
+
+## Українською
+
+Це n8n-версія verstak-agent. Рахунок приходить через API або форму (текст чи PDF). Локальна модель витягує поля,
