@@ -67,3 +67,15 @@ LAYOUT = {
     "Note: form": (-80, -340, 1720, 660),
     "Invoice form": (0, 0), "PDF attached?": (240, 0), "Read text from the PDF": (480, -120),
     "Collect the text": (720, 0), "Any text?": (960, 0), "Show the result": (1440, -100),
+    "Ask for the text": (1200, 140),
+    # errors
+    "On any pipeline error": (0, 0), "Log the error": (240, 0),
+}
+
+
+def apply_layout(nodes):
+    for n in nodes:
+        spot = LAYOUT.get(n["name"])
+        if not spot:
+            continue
+        n["position"] = [spot[0], spot[1]]
