@@ -310,3 +310,6 @@ def build_process():
             "model": {"__rl": True, "value": MODEL, "mode": "id"},
             "responsesApiEnabled": False,
             "options": {"temperature": 0, "timeout": 120000, "maxRetries": 1,
+                        "extraBody": "{\n  \"chat_template_kwargs\": {\"enable_thinking\": false}\n}"}},
+            credentials=CREDS["llm"]),
+        node("Check against the source", "n8n-nodes-base.code", 2, (720, -100), {"jsCode": VERIFY_JS},
