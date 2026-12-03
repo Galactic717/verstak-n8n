@@ -132,3 +132,10 @@ def review_link(run_id):
 
 def decide(url, decision, comment):
     body, ctype = multipart({"field-1": json.dumps([decision]), "field-2": comment})
+    return http("POST", url, body, {**reviewer(), "Content-Type": ctype})[0]
+
+
+def simple_pdf(lines):
+    """A one-page PDF with Helvetica text, enough for n8n's PDF text extraction."""
+    def esc(s):
+        return s.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
