@@ -99,3 +99,5 @@ With llama.cpp, thinking is turned off through the model node's extra body: `{"c
 
 1. Create three data tables:
    - `invoice_runs`: run_id, status, channel, idempotency_key, fingerprint, source_text, document_number, vendor, amount (number), currency, due_date, checks, review_url, reviewer_comment, error
+   - `invoice_cases`: run_id, document_number, vendor, amount (number), currency, due_date, approved_at (date), reviewer_comment
+   - `pipeline_errors`: at (date), workflow, node, message, execution_url
