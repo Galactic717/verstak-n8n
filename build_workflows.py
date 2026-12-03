@@ -271,6 +271,9 @@ EXTRACT_PROMPT = (
 # Every field is required but may be null. With optional fields a correct "not in the text" answer (null)
 # fails the output parser, and n8n's retry prompt no longer contains the invoice, so the model makes values up.
 EXTRACT_FIELDS = [
+    ("document_number", "string", "Invoice or request number exactly as written"),
+    ("vendor", "string", "Company or person that issued the invoice"),
+    ("amount", "number", "Total amount to pay as written in the text"),
 
 REVIEW_HTML = (
     "=<table style=\"width:100%;border-collapse:collapse;font-size:15px\">"
