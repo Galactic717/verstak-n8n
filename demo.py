@@ -24,3 +24,14 @@ def call(method, url, body=None, headers=None):
         with urllib.request.urlopen(req, timeout=180) as r:
             return r.status, r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
+        return e.code, e.read().decode("utf-8", "replace")
+
+
+def basic():
+    token = base64.b64encode(f"{ENV['REVIEWER_USER']}:{ENV['REVIEWER_PASSWORD']}".encode()).decode()
+    return {"Authorization": "Basic " + token}
+
+
+def main():
+    cmd, *args = sys.argv[1:]
+    if cmd == "submit":
