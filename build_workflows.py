@@ -72,7 +72,9 @@ LAYOUT = {
     "Collect the text": (720, 0), "Any text?": (960, 0), "Show the result": (1440, -100),
     "Ask for the text": (1200, 140),
     # errors
-    "On any pipeline error": (0, 0), "Log the error": (240, 0),
+    "Note: errors": (-80, -300, 1060, 480),
+    "On any pipeline error": (0, 0), "Log the error": (240, 0), "Did a run fail to start?": (480, 0),
+    "Remove the run that did not start": (720, -100),
 }
 
 
