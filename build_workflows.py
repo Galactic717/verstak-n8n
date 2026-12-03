@@ -274,6 +274,11 @@ EXTRACT_FIELDS = [
     ("document_number", "string", "Invoice or request number exactly as written"),
     ("vendor", "string", "Company or person that issued the invoice"),
     ("amount", "number", "Total amount to pay as written in the text"),
+    ("currency", "string", "Currency as ISO 4217 code: UAH, USD or EUR"),
+    ("due_date", "string", "Payment due date exactly as written"),
+]
+EXTRACT_SCHEMA = json.dumps({
+    "type": "object",
 
 REVIEW_HTML = (
     "=<table style=\"width:100%;border-collapse:collapse;font-size:15px\">"
