@@ -17,3 +17,13 @@ def without_ids(wf):
     wf["settings"].pop("errorWorkflow", None)
     for node in wf["nodes"]:
         workflow_id = node["parameters"].get("workflowId")
+        if isinstance(workflow_id, dict):
+            workflow_id["value"] = "<id>"
+    return wf
+
+
+class WorkflowBuildTest(unittest.TestCase):
+    def setUp(self):
+        self.workflows = bw.build_all(PLACEHOLDERS)
+
+    def test_connections_point_to_existing_nodes(self):
