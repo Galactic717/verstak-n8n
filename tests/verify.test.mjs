@@ -37,3 +37,9 @@ test('an amount the model calculated from words is rejected', () => {
 });
 
 test('a document number that is not in the text is rejected', () => {
+  const result = check(invoice, { ...fields, document_number: 'INV-2026-9999' });
+  assert.equal(result.verified, false);
+  assert.equal(result.checks.document_number, false);
+});
+
+test('a currency the text does not mention is rejected', () => {
