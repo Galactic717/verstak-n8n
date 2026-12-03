@@ -559,3 +559,10 @@ def build_api(register_id):
     link(c, "Key and text present?", "400 bad request", 1)
     link(c, "Register the run", "Reply to the client")
     link(c, "GET /invoice-runs", "Look up the run")
+    link(c, "Look up the run", "Reply with the status")
+    link(c, "GET /review-inbox", "Runs waiting for review")
+    link(c, "Runs waiting for review", "Render the inbox page")
+    link(c, "Render the inbox page", "Send the page")
+    return nodes, c
+
+
