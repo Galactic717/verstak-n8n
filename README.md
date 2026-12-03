@@ -1,5 +1,8 @@
 # verstak-n8n
 
+[![ci](https://github.com/Galactic717/verstak-n8n/actions/workflows/ci.yml/badge.svg)](https://github.com/Galactic717/verstak-n8n/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/Galactic717/verstak-n8n)](https://github.com/Galactic717/verstak-n8n/releases)
+
 Invoice and request intake with human approval, built in self-hosted n8n.
 It is the n8n version of [verstak-agent](https://github.com/Galactic717/verstak-agent):
 a local LLM reads the invoice, a separate step checks the result against the original text,
