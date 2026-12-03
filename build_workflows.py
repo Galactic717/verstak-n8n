@@ -48,3 +48,7 @@ LAYOUT = {
     "Gemma 4 12B (local)": (500, 220), "Check against the source": (760, 0), "Mark extraction failed": (760, 200),
     "All key fields found?": (1060, 0), "Save fields, wait for reviewer": (1300, -100),
     "Mark needs correction": (1300, 160), "Reviewer decision": (1540, -100), "Approved?": (1780, -100),
+    "Record the approved case": (2020, -160), "Mark approved": (2260, -160), "Mark rejected": (2020, 60),
+    # register
+    "Note: register": (-80, -340, 1960, 720),
+    "When a channel registers a run": (0, 0), "SHA-256 of the text": (240, 0),
