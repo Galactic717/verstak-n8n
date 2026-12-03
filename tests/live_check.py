@@ -341,3 +341,7 @@ def main():
     @check("Review", "Approve writes exactly one case with the comment")
     def _():
         state["ua_link"] = review_link(state["ua"])
+        decide(state["ua_link"], "Approve", "Live check approval")
+        time.sleep(2)
+        body = run_status(state["ua"])[1]
+        cases = table_rows("invoice_cases", run_id=state["ua"])
