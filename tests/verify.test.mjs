@@ -19,3 +19,10 @@ const fields = {
   document_number: 'INV-2026-0412', vendor: 'ТОВ "Світлопарк"', amount: 18450, currency: 'UAH', due_date: '15.12.2026',
 };
 
+test('fields that are in the text pass', () => {
+  const result = check(invoice, fields);
+  assert.equal(result.verified, true);
+  assert.deepEqual(result.problems, []);
+});
+
+test('an amount written as text is parsed the same way', () => {
