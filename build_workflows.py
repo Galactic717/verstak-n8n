@@ -209,3 +209,6 @@ checks.document_number = !!documentNumber && squash(documentNumber).length >= 3
 if (!checks.document_number) problems.push(documentNumber ? `number ${documentNumber} is not in the text` : 'no document number');
 
 const amount = found.amount === undefined || found.amount === null || found.amount === ''
+  ? null : (typeof found.amount === 'number' ? found.amount : parseAmount(found.amount));
+const amountsInText = (text.match(/\d+(?:[\s .,']\d{3})*(?:[.,]\d{1,2})?/g) ?? []).map(parseAmount);
+checks.amount = Number.isFinite(amount) && amountsInText.some((a) => Math.abs(a - amount) < 0.005);
