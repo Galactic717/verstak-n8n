@@ -1,0 +1,547 @@
+{
+  "name": "Invoice intake · register run (shared)",
+  "nodes": [
+    {
+      "id": "34a3c072-df02-56a9-8a83-3239da6af12a",
+      "name": "Note: register",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -340
+      ],
+      "parameters": {
+        "content": "## Shared step: register a run\nThe API and the form both call this sub-workflow. The text is hashed with SHA-256: a repeated key with the same text returns the existing run, the same key with different text is a conflict, and only a new key is saved and handed to processing without waiting for it.",
+        "width": 1960,
+        "height": 720,
+        "color": 5
+      }
+    },
+    {
+      "id": "90eae819-bea1-5069-a6f1-fc273eed1258",
+      "name": "When a channel registers a run",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "channel",
+              "type": "string"
+            },
+            {
+              "name": "idempotency_key",
+              "type": "string"
+            },
+            {
+              "name": "text",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "91079eb1-bd93-581c-a193-e1af2d9c9183",
+      "name": "SHA-256 of the text",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "action": "hash",
+        "type": "SHA256",
+        "value": "={{ $json.text }}",
+        "dataPropertyName": "fingerprint"
+      }
+    },
+    {
+      "id": "dec87021-e599-5515-83b0-e96a61bcf22f",
+      "name": "Resolve the idempotency key",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1894d70c-7891-5e96-aa06-a3b01c1b5df3",
+              "name": "idempotency_key",
+              "value": "={{ $json.idempotency_key || 'form-' + $json.fingerprint.slice(0, 32) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {},
+        "includeOtherFields": true
+      }
+    },
+    {
+      "id": "005bd643-134c-5afd-beff-86f3b31cccdf",
+      "name": "Find a run with this key",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "fa1BIN4QZdp3ouZM",
+          "mode": "list",
+          "cachedResultName": "invoice_runs",
+          "cachedResultUrl": "/projects/Mq3o22OZHPj8KdI1/datatables/fa1BIN4QZdp3ouZM"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "idempotency_key",
+              "condition": "eq",
+              "keyValue": "={{ $json.idempotency_key }}"
+            }
+          ]
+        },
+        "limit": 1
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "8bb34b40-333a-5503-bac4-22ff8ca75b22",
+      "name": "New, repeat or conflict?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "1142af6d-86f7-5f4c-9cb7-ee4151690c89",
+                    "leftValue": "={{ !$json.run_id }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "new"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a45592c0-6eb8-5917-8458-7d21dbb3e10c",
+                    "leftValue": "={{ $json.fingerprint === $('Resolve the idempotency key').first().json.fingerprint }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "repeat"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "58125965-2f2a-53ef-8e7a-b0bf2fdb362c",
+                    "leftValue": "={{ $json.fingerprint !== $('Resolve the idempotency key').first().json.fingerprint }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "conflict"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "04afed24-e94e-572f-92ff-fabc7a0efcdf",
+      "name": "Save the new run",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1220,
+        -160
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "value": "fa1BIN4QZdp3ouZM",
+          "mode": "list",
+          "cachedResultName": "invoice_runs",
+          "cachedResultUrl": "/projects/Mq3o22OZHPj8KdI1/datatables/fa1BIN4QZdp3ouZM"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "run_id": "={{ 'run-' + $execution.id }}",
+            "status": "received",
+            "channel": "={{ $('Resolve the idempotency key').first().json.channel }}",
+            "idempotency_key": "={{ $('Resolve the idempotency key').first().json.idempotency_key }}",
+            "fingerprint": "={{ $('Resolve the idempotency key').first().json.fingerprint }}",
+            "source_text": "={{ $('Resolve the idempotency key').first().json.text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "run_id",
+              "displayName": "run_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "channel",
+              "displayName": "channel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "idempotency_key",
+              "displayName": "idempotency_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "fingerprint",
+              "displayName": "fingerprint",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "source_text",
+              "displayName": "source_text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "47b9bc35-ddaf-56be-8eda-956ae81e9407",
+      "name": "Start processing",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1460,
+        -160
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "fApqQScTl6VybkEt",
+          "mode": "list",
+          "cachedResultName": "Invoice processing · extract, verify, approve"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      }
+    },
+    {
+      "id": "6bc1ab68-9544-5f75-bf0a-e3c1af0d0e29",
+      "name": "Outcome: new",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1700,
+        -160
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1f0af966-bfff-54f0-8771-05838a33a1fb",
+              "name": "outcome",
+              "value": "new",
+              "type": "string"
+            },
+            {
+              "id": "5dfa91b7-62ac-5d1c-8318-35d687b8277d",
+              "name": "run_id",
+              "value": "={{ $('Save the new run').first().json.run_id }}",
+              "type": "string"
+            },
+            {
+              "id": "c5b5b3e5-b7ad-57ec-a95c-1e9ac124992e",
+              "name": "status",
+              "value": "received",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b3c0027f-7eab-5d75-9d22-2f97f669d0b6",
+      "name": "Outcome: repeat",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1220,
+        40
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f43257fd-234b-537d-94c1-4c37b260c26f",
+              "name": "outcome",
+              "value": "repeat",
+              "type": "string"
+            },
+            {
+              "id": "74e519ab-60f2-5f6c-9287-f8611e8c8386",
+              "name": "run_id",
+              "value": "={{ $json.run_id }}",
+              "type": "string"
+            },
+            {
+              "id": "4cc9f262-8149-5e0e-ba7d-88b9c507031f",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "25254e1a-4f8e-5fba-b272-3594b6136881",
+      "name": "Outcome: conflict",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1220,
+        220
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0f916afc-3a94-5c4e-8163-532bdead333b",
+              "name": "outcome",
+              "value": "conflict",
+              "type": "string"
+            },
+            {
+              "id": "74e519ab-60f2-5f6c-9287-f8611e8c8386",
+              "name": "run_id",
+              "value": "={{ $json.run_id }}",
+              "type": "string"
+            },
+            {
+              "id": "4cc9f262-8149-5e0e-ba7d-88b9c507031f",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "When a channel registers a run": {
+      "main": [
+        [
+          {
+            "node": "SHA-256 of the text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SHA-256 of the text": {
+      "main": [
+        [
+          {
+            "node": "Resolve the idempotency key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve the idempotency key": {
+      "main": [
+        [
+          {
+            "node": "Find a run with this key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find a run with this key": {
+      "main": [
+        [
+          {
+            "node": "New, repeat or conflict?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New, repeat or conflict?": {
+      "main": [
+        [
+          {
+            "node": "Save the new run",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Outcome: repeat",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Outcome: conflict",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save the new run": {
+      "main": [
+        [
+          {
+            "node": "Start processing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start processing": {
+      "main": [
+        [
+          {
+            "node": "Outcome: new",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all",
+    "timezone": "Europe/Kyiv",
+    "errorWorkflow": "8KAJ23SvI7gR2IwJ"
+  }
+}
