@@ -24,4 +24,4 @@ jobs:
       - name: Workflow structure and exports
         run: python -m unittest discover -s tests -v
       - name: Source check logic
-        run: node --test tests/
+        run: node --test tests/verify.test.mjs
