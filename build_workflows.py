@@ -667,3 +667,8 @@ def build_all(ids):
 def main():
     if "--deploy" not in sys.argv:
         for key, wf in build_all({k: f"<{k}-id>" for k in NAMES}).items():
+            print(f"{key}: {wf['name']} ({len(wf['nodes'])} nodes)")
+        return
+    OUT.mkdir(exist_ok=True)
+    existing = {w["name"]: w["id"] for w in api("GET", "/workflows?limit=250")["data"]}
+    ids = {k: existing.get(v, f"<{k}-id>") for k, v in NAMES.items()}
