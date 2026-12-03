@@ -465,3 +465,11 @@ def build_register(process_id):
         ]),
         set_node("Outcome: repeat", (1120, 40), [
             assign("outcome", "repeat"), assign("run_id", "={{ $json.run_id }}"),
+            assign("status", "={{ $json.status }}"),
+        ]),
+        set_node("Outcome: conflict", (1120, 220), [
+            assign("outcome", "conflict"), assign("run_id", "={{ $json.run_id }}"),
+            assign("status", "={{ $json.status }}"),
+        ]),
+    ]
+    c = {}
