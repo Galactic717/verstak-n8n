@@ -384,3 +384,7 @@ def main():
                 time.sleep(1)
                 leftover = table_rows("invoice_runs", idempotency_key=f"chaos-{STAMP}")
                 if not leftover:
+                    break
+            after = len(table_rows("pipeline_errors"))
+            assert first >= 500 and after > before and not leftover, \
+                f"HTTP {first}, error rows {before}->{after}, leftover runs {len(leftover)}"
