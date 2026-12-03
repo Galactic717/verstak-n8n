@@ -592,3 +592,7 @@ def build_form(register_id):
         node("Read text from the PDF", "n8n-nodes-base.extractFromFile", 1.1, (440, -120), {
             "operation": "pdf", "binaryPropertyName": "pdf", "options": {"joinPages": True}}),
         set_node("Collect the text", (660, 0), [
+            assign("text", "={{ [$('Invoice form').first().json.text, $json.text !== $('Invoice form').first().json.text "
+                           "? $json.text : ''].filter(Boolean).join('\\n').trim() }}"),
+        ]),
+        node("Any text?", "n8n-nodes-base.if", 2.2, (880, 0), {
