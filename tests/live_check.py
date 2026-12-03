@@ -210,3 +210,9 @@ def main():
     @check("Intake", "New invoice is accepted with 202 and a status URL")
     def _():
         status, body = submit(UA, key=f"ua-{STAMP}")
+        assert status == 202 and body.get("run_id") and "status_url" in body, f"got {status} {body}"
+        state["ua"] = body["run_id"]
+        return f"HTTP 202, {body['run_id']}"
+
+    @check("Intake", "Same key and same text returns the same run (200)")
+    def _():
