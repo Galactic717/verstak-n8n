@@ -55,3 +55,7 @@ LAYOUT = {
     "Resolve the idempotency key": (480, 0), "Find a run with this key": (720, 0),
     "New, repeat or conflict?": (960, 0), "Save the new run": (1220, -160), "Start processing": (1460, -160),
     "Outcome: new": (1700, -160), "Outcome: repeat": (1220, 40), "Outcome: conflict": (1220, 220),
+    # api
+    "Note: intake": (-80, -300, 1240, 560), "Note: status": (-80, 300, 1240, 300),
+    "Note: inbox": (-80, 640, 1240, 300),
+    "POST /invoice-intake": (0, 0), "Read the request": (240, 0), "Key and text present?": (480, 0),
