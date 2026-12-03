@@ -378,3 +378,9 @@ def main():
                 first, _ = submit(f"Invoice CH-{STAMP} total 10,00 UAH", key=f"chaos-{STAMP}")
             finally:
                 time.sleep(1)
+                n8n_api("POST", f"/workflows/{process_id}/activate")
+            leftover = []
+            for _ in range(10):
+                time.sleep(1)
+                leftover = table_rows("invoice_runs", idempotency_key=f"chaos-{STAMP}")
+                if not leftover:
