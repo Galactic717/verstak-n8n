@@ -296,3 +296,6 @@ def build_process():
                 {"name": "document_number", "type": "string", "required": False,
                  "description": "Invoice or request number exactly as written, e.g. INV-2026-0412"},
                 {"name": "vendor", "type": "string", "required": False,
+                 "description": "Company or person that issued the invoice"},
+                {"name": "amount", "type": "number", "required": False,
+                 "description": "Total amount to pay as written in the text"},
