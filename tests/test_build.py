@@ -71,6 +71,10 @@ class WorkflowBuildTest(unittest.TestCase):
         self.assertEqual([t["node"] for t in won[0]], ["Start processing"])
         self.assertEqual([t["node"] for t in won[1]], ["Remove the duplicate row"])
         self.assertEqual(links["Answer with the first run"]["main"][0][0]["node"], "New, repeat or conflict?")
+        first = next(n for n in self.workflows["register"]["nodes"] if n["name"] == "First run with this key")
+        self.assertEqual((first["parameters"]["orderByColumn"], first["parameters"]["orderByDirection"]), ("id", "ASC"))
+
+    def test_error_log_removes_a_run_that_never_started(self):
 
 if __name__ == "__main__":
     unittest.main()
