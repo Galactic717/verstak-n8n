@@ -324,3 +324,6 @@ def build_process():
             "status": "waiting_approval", **fields, "review_url": "={{ $execution.resumeFormUrl }}"}),
         run_update("Mark needs correction", (1220, 60), {
             "status": "needs_correction", **fields,
+            "error": "={{ $('Check against the source').first().json.problems.join('; ') }}"}),
+        node("Reviewer decision", "n8n-nodes-base.wait", 1.1, (1440, -180), {
+            "resume": "form", "incomingAuthentication": "basicAuth",
