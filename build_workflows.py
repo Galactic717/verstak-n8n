@@ -496,3 +496,6 @@ HTTP_BODY = (
 def build_api(register_id):
     nodes = [
         sticky("Note: intake", (-60, -240), (1360, 480),
+               "## POST /webhook/invoice-intake\nJSON `{\"text\": ...}` with an `Idempotency-Key` header and the "
+               "intake key. 202 for a new run, 200 for a repeat of the same request, 409 when the key was used "
+               "for different text, 400 without a key or text.", 7),
