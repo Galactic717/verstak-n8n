@@ -95,3 +95,9 @@ def multipart(fields, files=()):
 
 def submit_form(text="", pdf=None):
     files = [("field-1", "invoice.pdf", pdf)] if pdf else []
+    body, ctype = multipart({"field-0": text}, files)
+    status, answer = http("POST", f"{BASE}/form/submit-invoice", body, {"Content-Type": ctype})
+    url = json.loads(answer).get("formWaitingUrl") if status == 200 else None
+    for _ in range(60):
+        if not url:
+            break
