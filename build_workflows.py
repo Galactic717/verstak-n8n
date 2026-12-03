@@ -440,3 +440,6 @@ def build_register(process_id):
             "rules": {"values": [
                 {"conditions": conditions(cond("={{ !$json.run_id }}", "boolean", "true", single=True)),
                  "renameOutput": True, "outputKey": "new"},
+                {"conditions": conditions(cond(f"={{{{ $json.fingerprint === {resolved}.fingerprint }}}}",
+                                               "boolean", "true", single=True)),
+                 "renameOutput": True, "outputKey": "repeat"},
