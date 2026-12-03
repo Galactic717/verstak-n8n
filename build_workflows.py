@@ -422,3 +422,6 @@ def build_register(process_id):
                "the same key with different text is a conflict, and only a new key is saved and handed "
                "to processing without waiting for it.", 5),
         node("When a channel registers a run", "n8n-nodes-base.executeWorkflowTrigger", 1.1, (0, 0), {
+            "inputSource": "workflowInputs",
+            "workflowInputs": {"values": [{"name": "channel", "type": "string"},
+                                          {"name": "idempotency_key", "type": "string"},
