@@ -170,6 +170,9 @@ def workflow(name, nodes, connections, error_workflow=None):
 def build_errors():
     failed = "$('On any pipeline error').first().json"
     nodes = [
+        sticky("Note: errors", (-60, -200), (900, 420),
+               "## Error log\nEvery invoice workflow reports unexpected failures here. The error is saved to "
+               "`pipeline_errors`. If the shared register step failed, its run never started processing, so the "
         node("On any pipeline error", "n8n-nodes-base.errorTrigger", 1, (0, 0), {}),
         node("Log the error", "n8n-nodes-base.dataTable", 1.1, (260, 0), {
             "resource": "row", "operation": "insert", "dataTableId": table("pipeline_errors"),
