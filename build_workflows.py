@@ -188,6 +188,10 @@ def build_errors():
             "conditions": conditions(cond(f"={{{{ {failed}.workflow.name }}}}", "string", "equals",
                                           NAMES["register"])),
             "options": {}}),
+        node("Remove the run that did not start", "n8n-nodes-base.dataTable", 1.1, (740, -80), {
+            "resource": "row", "operation": "deleteRows", "dataTableId": table("invoice_runs"),
+            **where("run_id", f"={{{{ 'run-' + {failed}.execution.id }}}}"), "options": {}},
+            alwaysOutputData=True),
     ]
     c = {}
     link(c, "On any pipeline error", "Log the error")
