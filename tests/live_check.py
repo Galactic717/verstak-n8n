@@ -183,3 +183,9 @@ state = {}
 def main():
     model_down = "--model-down" in sys.argv
 
+    @check("Security", "Intake without the X-Intake-Key header is refused")
+    def _():
+        status, _ = submit(UA, key=f"nokey-{STAMP}", intake_key=False)
+        assert status in (401, 403), f"got {status}"
+        return f"HTTP {status}"
+
