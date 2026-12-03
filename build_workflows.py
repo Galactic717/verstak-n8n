@@ -433,3 +433,7 @@ def build_register(process_id):
             assign("idempotency_key", "={{ $json.idempotency_key || 'form-' + $json.fingerprint.slice(0, 32) }}"),
         ], keep_other=True),
         node("Find a run with this key", "n8n-nodes-base.dataTable", 1.1, (660, 0), {
+            "resource": "row", "operation": "get", "dataTableId": table("invoice_runs"),
+            **where("idempotency_key", "={{ $json.idempotency_key }}"), "limit": 1},
+            alwaysOutputData=True),
+        node("New, repeat or conflict?", "n8n-nodes-base.switch", 3.2, (880, 0), {
