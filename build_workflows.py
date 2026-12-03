@@ -330,3 +330,6 @@ def build_process():
             "formTitle": "=Approve invoice {{ $('Check against the source').first().json.document_number }}?",
             "formDescription": "=Run {{ $('Check against the source').first().json.run_id }}",
             "formFields": {"values": [
+                {"fieldLabel": "Summary", "fieldType": "html",
+                 "html": REVIEW_HTML.replace("$json.", "$('Check against the source').first().json.")},
+                {"fieldLabel": "Decision", "fieldType": "radio", "requiredField": True,
