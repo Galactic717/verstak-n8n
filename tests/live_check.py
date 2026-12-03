@@ -304,3 +304,7 @@ def main():
         pdf = simple_pdf([f"INVOICE PDF-{STAMP}", "Vendor: Paperline LLC", "Total due: 3,150.00 USD",
                           "Due date: 05.01.2027"])
         title, message = submit_form(pdf=pdf)
+        assert title == "Invoice received", f"{title} {message}"
+        run_id = re.search(r"run-\d+", message).group(0)
+        body = wait_for(run_id)
+        assert body.get("status") == "waiting_approval" and body["amount"] == 3150 and body["currency"] == "USD", body
