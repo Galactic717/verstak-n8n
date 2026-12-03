@@ -371,3 +371,10 @@ def build_process():
     link(c, "Check against the source", "All key fields found?")
     link(c, "All key fields found?", "Save fields, wait for reviewer", 0)
     link(c, "All key fields found?", "Mark needs correction", 1)
+    link(c, "Save fields, wait for reviewer", "Reviewer decision")
+    link(c, "Reviewer decision", "Approved?")
+    link(c, "Approved?", "Record the approved case", 0)
+    link(c, "Approved?", "Mark rejected", 1)
+    link(c, "Record the approved case", "Mark approved")
+    return nodes, c
+
