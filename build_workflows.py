@@ -643,3 +643,14 @@ def upsert(wf, existing):
     wid = existing.get(wf["name"])
     if wid:
         api("POST", f"/workflows/{wid}/deactivate")
+        api("PUT", f"/workflows/{wid}", wf)
+    else:
+        wid = api("POST", "/workflows", wf)["id"]
+    try:
+        api("POST", f"/workflows/{wid}/activate")
+    except SystemExit as e:
+        print("  not published:", str(e)[:160])
+    return wid
+
+
+def build_all(ids):
