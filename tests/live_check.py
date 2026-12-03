@@ -119,3 +119,10 @@ def table_rows(name, **match):
         cursor = page.get("nextCursor")
         if not cursor:
             break
+    return [r for r in rows if all(r.get(k) == v for k, v in match.items())]
+
+
+def review_link(run_id):
+    _, page = http("GET", f"{BASE}/webhook/review-inbox", headers=reviewer())
+    for row in re.findall(r"<tr>(.*?)</tr>", page, re.S):
+        if f"<td>{run_id}</td>" in row:
