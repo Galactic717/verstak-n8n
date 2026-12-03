@@ -515,3 +515,7 @@ def build_api(register_id):
         ]),
         node("Key and text present?", "n8n-nodes-base.if", 2.2, (440, 0), {
             "conditions": conditions(
+                cond("={{ $json.idempotency_key }}", "string", "notEmpty", single=True),
+                cond("={{ $json.text }}", "string", "notEmpty", single=True)),
+            "options": {}}),
+        call_workflow("Register the run", (740, -80), register_id, "register", {
