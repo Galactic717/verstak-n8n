@@ -308,3 +308,10 @@ def main():
         run_id = re.search(r"run-\d+", message).group(0)
         body = wait_for(run_id)
         assert body.get("status") == "waiting_approval" and body["amount"] == 3150 and body["currency"] == "USD", body
+        state["pdf_run"] = run_id
+        return f"{run_id}: PDF-{STAMP}, 3150 USD"
+
+    @check("Form", "A file that is not a PDF gets a clear message and is logged")
+    def _():
+        before = len(table_rows("pipeline_errors"))
+        title, message = submit_form(pdf=os.urandom(2048))
