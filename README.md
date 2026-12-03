@@ -93,6 +93,7 @@ the workflow structure, the exports matching the builder, and the source check o
 ```bash
 python -m unittest discover -s tests
 node --test tests/verify.test.mjs
+N8N_API_KEY=... N8N_VERSION=2.50.6 python tests/live_check.py --chaos
 ```
 
 ## Run it yourself
