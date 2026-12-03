@@ -191,3 +191,13 @@ const found = $input.first().json.output ?? {};
 const squash = (v) => String(v ?? '').toUpperCase().replace(/[\s '"«»„“”]/g, '');
 const parseAmount = (raw) => {
   const s = String(raw).replace(/[\s ']/g, '');
+  const m = s.match(/^(.*?)(?:[.,](\d{1,2}))?$/);
+  return Number(m[1].replace(/[.,]/g, '') + (m[2] ? '.' + m[2] : ''));
+};
+const CURRENCIES = {
+  UAH: ['UAH', 'ГРН', '₴', 'ГРИВ'],
+  USD: ['USD', '$', 'ДОЛ', 'DOLLAR'],
+  EUR: ['EUR', '€', 'ЄВРО', 'EURO'],
+};
+
+const problems = [];
