@@ -448,6 +448,8 @@ def build_register(process_id):
                "The text is hashed with SHA-256: a repeated key with the same text returns the existing run, "
                "and the same key with different text is a conflict.\n\n"
                "Data tables have no unique key, so two requests with the same new key can both get past the lookup. "
+               "Each one saves its row and reads the rows for that key again: the row with the lowest id wins. "
+               "The losing request removes its own row and answers with the winner, so only one run is processed.\n\n"
         node("When a channel registers a run", "n8n-nodes-base.executeWorkflowTrigger", 1.1, (0, 0), {
             "inputSource": "workflowInputs",
             "workflowInputs": {"values": [{"name": "channel", "type": "string"},
