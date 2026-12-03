@@ -41,3 +41,7 @@ def http(method, url, body=None, headers=None, timeout=120):
 
 
 def n8n_api(method, path, body=None):
+    status, text = http(method, f"{BASE}/api/v1{path}", json.dumps(body).encode() if body else None,
+                        {"X-N8N-API-KEY": API_KEY, "Content-Type": "application/json"})
+    if status >= 300:
+        raise RuntimeError(f"n8n API {method} {path}: {status} {text[:200]}")
