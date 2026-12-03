@@ -607,3 +607,6 @@ def build_form(register_id):
                                  "will go to a reviewer.' : 'This invoice was already sent as ' + $json.run_id + "
                                  "' (status: ' + $json.status + ').' }}",
             "options": {}}, webhookId=uid("form-result")),
+        node("Ask for the text", "n8n-nodes-base.form", 1, (1100, 100), {
+            "operation": "completion", "respondWith": "text", "completionTitle": "Nothing to send",
+            "completionMessage": "Paste the invoice text or attach a PDF that has a text layer.",
