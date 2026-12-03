@@ -288,3 +288,8 @@ def main():
     def _():
         text = f"Invoice FT-{STAMP} from Form Test LLC, amount 2 400,00 UAH, due 30.12.2026."
         title, message = submit_form(text)
+        assert title == "Invoice received" and "run-" in message, f"{title} {message}"
+        state["form_text"] = text
+        state["form_run"] = re.search(r"run-\d+", message).group(0)
+        return f"{title}: {state['form_run']}"
+
