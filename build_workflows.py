@@ -385,3 +385,6 @@ const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const runs = $input.all().map((i) => i.json).filter((r) => r.run_id);
 const rows = runs.map((r) => `<tr><td>${esc(r.run_id)}</td><td>${esc(r.document_number)}</td><td>${esc(r.vendor)}</td>`
   + `<td style="text-align:right">${esc(Number(r.amount).toLocaleString('uk-UA', { minimumFractionDigits: 2 }))} ${esc(r.currency)}</td><td>${esc(r.due_date)}</td>`
+  + `<td><a href="${esc(r.review_url)}">Review</a></td></tr>`).join('');
+const html = `<!doctype html><html><head><meta charset="utf-8"><title>Invoices waiting for review</title>
+<style>body{font-family:system-ui,sans-serif;margin:40px;color:#222}table{border-collapse:collapse;width:100%}
