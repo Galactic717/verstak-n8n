@@ -27,3 +27,8 @@ class WorkflowBuildTest(unittest.TestCase):
         self.workflows = bw.build_all(PLACEHOLDERS)
 
     def test_connections_point_to_existing_nodes(self):
+        for key, wf in self.workflows.items():
+            names = {n["name"] for n in wf["nodes"]}
+            for source, kinds in wf["connections"].items():
+                self.assertIn(source, names, f"{key}: unknown source {source}")
+                for outputs in kinds.values():
