@@ -293,3 +293,6 @@ def build_process():
             "text": "={{ $('When intake starts a run').first().json.source_text }}",
             "schemaType": "fromAttributes",
             "attributes": {"attributes": [
+                {"name": "document_number", "type": "string", "required": False,
+                 "description": "Invoice or request number exactly as written, e.g. INV-2026-0412"},
+                {"name": "vendor", "type": "string", "required": False,
