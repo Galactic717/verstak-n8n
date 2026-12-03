@@ -26,3 +26,8 @@ test('fields that are in the text pass', () => {
 });
 
 test('an amount written as text is parsed the same way', () => {
+  assert.equal(check(invoice, { ...fields, amount: '18 450,00' }).verified, true);
+});
+
+test('an amount the model calculated from words is rejected', () => {
+  const text = 'Рахунок № ПР-118 від ТОВ "Будмаркет" на вісімнадцять тисяч гривень, оплатити до 20.12.2026.';
