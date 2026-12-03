@@ -538,3 +538,6 @@ def build_api(register_id):
             "respondWith": "json", "responseBody": STATUS_BODY,
             "options": {"responseCode": "={{ $json.run_id ? 200 : 404 }}"}}),
         node("GET /review-inbox", "n8n-nodes-base.webhook", 2.1, (0, 700), {
+            "path": "review-inbox", "authentication": "basicAuth", "responseMode": "responseNode",
+            "options": {}}, credentials=CREDS["reviewer"], webhookId=uid("review-inbox")),
+        node("Runs waiting for review", "n8n-nodes-base.dataTable", 1.1, (220, 700), {
