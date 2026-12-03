@@ -68,3 +68,11 @@ def submit(text, key=None, intake_key=True):
 
 def run_status(run_id):
     status, body = http("GET", f"{BASE}/webhook/invoice-runs?run_id={run_id}", headers={"X-Intake-Key": ENV["INTAKE_KEY"]})
+    return status, json.loads(body)
+
+
+def wait_for(run_id, timeout=120):
+    """Poll the status API until the run leaves received/extracting."""
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        _, body = run_status(run_id)
