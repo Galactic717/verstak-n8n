@@ -126,3 +126,11 @@ def cond(left, op_type, operation, right="", single=False):
 
 def conditions(*items, combinator="and"):
     return {"options": {"caseSensitive": True, "leftValue": "", "typeValidation": "loose", "version": 2},
+            "conditions": list(items), "combinator": combinator}
+
+
+def assign(name, value, type_="string"):
+    return {"id": uid(name + str(value)), "name": name, "value": value, "type": type_}
+
+
+def set_node(name, pos, assignments, keep_other=False):
