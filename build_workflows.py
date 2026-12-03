@@ -104,3 +104,6 @@ COLUMN_TYPES = {"amount": "number", "approved_at": "dateTime", "at": "dateTime"}
 
 
 def columns(values: dict):
+    schema = [{"id": k, "displayName": k, "required": False, "defaultMatch": False, "display": True,
+               "type": COLUMN_TYPES.get(k, "string"), "readOnly": False, "removed": False}
+              for k in values]
