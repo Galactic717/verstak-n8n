@@ -412,3 +412,8 @@ def call_workflow(name, pos, target_id, target_key, inputs, wait=True):
         "options": {"waitForSubWorkflow": wait}})
 
 
+# ---------------------------------------------------------------- shared: register a run
+def build_register(process_id):
+    resolved = "$('Resolve the idempotency key').first().json"
+    nodes = [
+        sticky("Note: register", (-60, -260), (1840, 660),
