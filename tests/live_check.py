@@ -349,3 +349,9 @@ def main():
             f"{body['status']}, cases {len(cases)}"
         return f"{state['ua']} approved, 1 case, {cases[0]['amount']} {cases[0]['currency']}"
 
+    @check("Review", "A second submit of the same approval adds nothing")
+    def _():
+        status = decide(state["ua_link"], "Approve", "again")
+        time.sleep(1)
+        cases = table_rows("invoice_cases", run_id=state["ua"])
+        in_inbox = review_link(state["ua"]) is not None
