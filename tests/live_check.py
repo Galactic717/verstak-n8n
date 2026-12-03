@@ -328,3 +328,9 @@ def main():
 
     @check("Review", "Reviewer inbox lists the waiting runs with links")
     def _():
+        missing = [r for r in (state["ua"], state["en"], state["pdf_run"]) if not review_link(r)]
+        assert not missing, f"missing {missing}"
+        return "3 new runs listed"
+
+    @check("Review", "Approval form refuses requests without the reviewer login")
+    def _():
