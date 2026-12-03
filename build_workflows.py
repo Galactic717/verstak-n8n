@@ -566,3 +566,8 @@ def build_api(register_id):
     return nodes, c
 
 
+# ---------------------------------------------------------------- form
+def build_form(register_id):
+    nodes = [
+        sticky("Note: form", (-60, -260), (1600, 620),
+               "## Invoice form\nPeople paste the invoice text or attach a PDF, and n8n reads the PDF text. "
