@@ -44,3 +44,8 @@ class WorkflowBuildTest(unittest.TestCase):
     def test_code_nodes_say_why_they_exist(self):
         for wf in self.workflows.values():
             for node in wf["nodes"]:
+                if node["type"] == "n8n-nodes-base.code":
+                    self.assertTrue(node.get("notes", "").startswith("Why Code:"), node["name"])
+
+    def test_workflows_hold_no_secret_values(self):
+        text = json.dumps(self.workflows)
