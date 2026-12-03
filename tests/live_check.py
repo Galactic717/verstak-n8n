@@ -315,3 +315,9 @@ def main():
     def _():
         before = len(table_rows("pipeline_errors"))
         title, message = submit_form(pdf=os.urandom(2048))
+        time.sleep(1)
+        after = len(table_rows("pipeline_errors"))
+        assert title == "Could not read the PDF" and after == before + 1, f"{title}, error rows {before}->{after}"
+        return f"'{title}', 1 row in pipeline_errors"
+
+    @check("Form", "Empty form asks for the text")
