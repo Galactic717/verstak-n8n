@@ -108,6 +108,8 @@ N8N_API_KEY=... N8N_VERSION=2.50.6 python tests/live_check.py --chaos
   the extractor schema did not allow `null`, and n8n's retry prompt does not include the invoice text, so the model
   filled in placeholders like `PENDING_INPUT`. The schema now allows `null` for every field. The source check caught
   the placeholders before the fix as well.
+- **Sub-workflow started without data.** On n8n 2.50.6, turning on the error output of an Execute Workflow node that
+  does not wait made the sub-workflow start with no input. The design avoids that setting.
 
 ## Run it yourself
 
