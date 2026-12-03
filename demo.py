@@ -9,3 +9,13 @@ Secrets are read from .env.local (INTAKE_KEY, REVIEWER_USER, REVIEWER_PASSWORD).
 import base64
 import json
 import re
+import sys
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+BASE = "http://localhost:5678"
+ENV = dict(line.split("=", 1) for line in (Path(__file__).parent / ".env.local").read_text().split())
+
+
+def call(method, url, body=None, headers=None):
