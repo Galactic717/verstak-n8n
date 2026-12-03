@@ -53,6 +53,8 @@ LAYOUT = {
     "Note: register": (-80, -520, 2480, 920),
     "When a channel registers a run": (0, 0), "SHA-256 of the text": (240, 0),
     "Resolve the idempotency key": (480, 0), "Find a run with this key": (720, 0),
+    "New, repeat or conflict?": (960, 0), "Save the new run": (1200, -240), "First run with this key": (1440, -240),
+    "Did this request win?": (1680, -240), "Start processing": (1920, -340), "Outcome: new": (2160, -340),
     # api
     "Note: intake": (-80, -300, 1240, 560), "Note: status": (-80, 300, 1240, 300),
     "Note: inbox": (-80, 640, 1240, 300),
