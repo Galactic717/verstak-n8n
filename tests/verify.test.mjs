@@ -55,3 +55,8 @@ test('US number format and the dollar sign are understood', () => {
 });
 
 test('a missing amount is reported, not guessed', () => {
+  const text = 'Рахунок INV-2026-0415 від ФОП Коваленко, сума як у договорі.';
+  const result = check(text, { document_number: 'INV-2026-0415' });
+  assert.equal(result.amount, null);
+  assert.ok(result.problems.includes('no amount'));
+});
