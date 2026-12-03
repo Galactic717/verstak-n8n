@@ -364,3 +364,9 @@ def main():
         time.sleep(2)
         body = run_status(state["en"])[1]
         cases = table_rows("invoice_cases", run_id=state["en"])
+        assert body["status"] == "rejected" and not cases, f"{body['status']}, cases {len(cases)}"
+        return f"{state['en']} rejected, 0 cases"
+
+    if "--chaos" in sys.argv:
+        @check("Failure", "Processing cannot start: error logged, no half-made run left")
+        def _():
