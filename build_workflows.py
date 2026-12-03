@@ -747,7 +747,8 @@ def main():
         wf = build_all(ids)[key]
         ids[key] = upsert(wf, existing)
         text = json.dumps(wf, ensure_ascii=False, indent=2) + "\n"
-        (OUT / f"{key}.json").write_text(text, encoding="utf-8")
+        # Keep LF line endings on every OS so the exports do not change between machines.
+        (OUT / f"{key}.json").write_text(text, encoding="utf-8", newline="\n")
         print(f"{key}: {ids[key]}")
 
 
