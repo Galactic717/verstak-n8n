@@ -225,3 +225,15 @@ const vendorCore = squash(vendor).replace(/^(ТОВ|ФОП|ПП|ПАТ|АТ|LLC|
 checks.vendor = vendor ? squash(text).includes(vendorCore) : null;
 
 const dueDate = found.due_date ? String(found.due_date).trim() : null;
+checks.due_date = dueDate ? text.includes(dueDate) : null;
+
+return [{
+  json: {
+    run_id: run.run_id,
+    document_number: documentNumber,
+    vendor,
+    amount,
+    currency,
+    due_date: dueDate,
+    checks,
+    verified: checks.document_number && checks.amount && checks.currency,
