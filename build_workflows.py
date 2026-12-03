@@ -107,3 +107,9 @@ def columns(values: dict):
     schema = [{"id": k, "displayName": k, "required": False, "defaultMatch": False, "display": True,
                "type": COLUMN_TYPES.get(k, "string"), "readOnly": False, "removed": False}
               for k in values]
+    return {"mappingMode": "defineBelow", "value": values, "matchingColumns": [], "schema": schema,
+            "attemptToConvertTypes": False, "convertFieldsToString": False}
+
+
+def where(column, value):
+    return {"matchType": "allConditions",
