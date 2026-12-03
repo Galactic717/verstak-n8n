@@ -500,7 +500,7 @@ def build_register(process_id):
         call_workflow("Start processing", (1780, -260), process_id, "process", {}, wait=False),
         set_node("Outcome: new", (2000, -260), [
             assign("outcome", "new"),
-            assign("run_id", "={{ $('Save the new run').first().json.run_id }}"),
+            assign("run_id", f"={{{{ {saved}.run_id }}}}"),
             assign("status", "received"),
         ]),
         set_node("Outcome: repeat", (1120, 40), [
