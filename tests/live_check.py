@@ -274,3 +274,8 @@ def main():
         _, answer = submit(text, key=f"words-{STAMP}")
         body = wait_for(answer["run_id"])
         assert body.get("status") == "needs_correction", body
+        return f"needs_correction: {body.get('error')}"
+
+    @check("Source check", "Invoice without an amount is sent back, not guessed")
+    def _():
+        text = f"Привіт! Рахунок NA-{STAMP} від ФОП Коваленко за консультації, сума як у договорі."
