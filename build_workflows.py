@@ -281,3 +281,6 @@ def build_process():
     nodes = [
         sticky("Note: extract", (-60, -260), (980, 620),
                "## 1. Extract and verify\nA local Gemma 4 12B (llama.cpp, OpenAI-compatible API) reads the text. "
+               "The check step then looks for the number, amount and currency in the original text, "
+               "so a value the model made up never reaches a reviewer.", 7),
+        sticky("Note: approve", (960, -260), (1000, 620),
