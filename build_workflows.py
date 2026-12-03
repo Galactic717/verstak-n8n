@@ -46,3 +46,5 @@ LAYOUT = {
     "Note: extract": (-80, -320, 1040, 720), "Note: approve": (1000, -320, 1460, 720),
     "When intake starts a run": (0, 0), "Mark as extracting": (240, 0), "Extract invoice fields": (480, 0),
     "Gemma 4 12B (local)": (500, 220), "Check against the source": (760, 0), "Mark extraction failed": (760, 200),
+    "All key fields found?": (1060, 0), "Save fields, wait for reviewer": (1300, -100),
+    "Mark needs correction": (1300, 160), "Reviewer decision": (1540, -100), "Approved?": (1780, -100),
