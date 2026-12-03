@@ -541,3 +541,7 @@ def build_api(register_id):
             "path": "review-inbox", "authentication": "basicAuth", "responseMode": "responseNode",
             "options": {}}, credentials=CREDS["reviewer"], webhookId=uid("review-inbox")),
         node("Runs waiting for review", "n8n-nodes-base.dataTable", 1.1, (220, 700), {
+            "resource": "row", "operation": "get", "dataTableId": table("invoice_runs"),
+            **where("status", "waiting_approval"), "returnAll": True,
+            "orderBy": True, "orderByColumn": "createdAt", "orderByDirection": "DESC"},
+            alwaysOutputData=True),
