@@ -347,3 +347,6 @@ def build_process():
         node("Record the approved case", "n8n-nodes-base.dataTable", 1.1, (1880, -280), {
             "resource": "row", "operation": "upsert", "dataTableId": table("invoice_cases"),
             **where("run_id", "={{ $('Check against the source').first().json.run_id }}"),
+            "columns": columns({
+                "run_id": "={{ $('Check against the source').first().json.run_id }}",
+                "document_number": "={{ $('Check against the source').first().json.document_number }}",
