@@ -644,6 +644,9 @@ def build_form(register_id):
             "conditions": conditions(cond("={{ $binary.pdf !== undefined }}", "boolean", "true", single=True)),
             "options": {}}),
         node("Read text from the PDF", "n8n-nodes-base.extractFromFile", 1.1, (440, -120), {
+            "operation": "pdf", "binaryPropertyName": "pdf", "options": {"joinPages": True}},
+            onError="continueErrorOutput"),
+        node("Log the unreadable PDF", "n8n-nodes-base.dataTable", 1.1, (720, -280), {
         set_node("Collect the text", (660, 0), [
             assign("text", "={{ [$('Invoice form').first().json.text, $json.text !== $('Invoice form').first().json.text "
                            "? $json.text : ''].filter(Boolean).join('\\n').trim() }}"),
