@@ -455,3 +455,8 @@ def build_register(process_id):
                 "channel": f"={{{{ {resolved}.channel }}}}",
                 "idempotency_key": f"={{{{ {resolved}.idempotency_key }}}}",
                 "fingerprint": f"={{{{ {resolved}.fingerprint }}}}",
+                "source_text": f"={{{{ {resolved}.text }}}}",
+            })}),
+        call_workflow("Start processing", (1340, -160), process_id, "process", {}, wait=False),
+        set_node("Outcome: new", (1560, -160), [
+            assign("outcome", "new"),
