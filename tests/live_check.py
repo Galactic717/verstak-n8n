@@ -264,3 +264,8 @@ def main():
     def _():
         status, answer = submit(EN, key=f"en-{STAMP}")
         body = wait_for(answer["run_id"])
+        assert body.get("status") == "waiting_approval" and body["amount"] == 1250.5 and body["currency"] == "USD", body
+        state["en"] = answer["run_id"]
+        return f"EN-{STAMP}, 1250.5 USD"
+
+    @check("Source check", "Amount written only in words never reaches a reviewer")
