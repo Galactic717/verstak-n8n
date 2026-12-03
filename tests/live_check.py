@@ -370,3 +370,6 @@ def main():
     if "--chaos" in sys.argv:
         @check("Failure", "Processing cannot start: error logged, no half-made run left")
         def _():
+            workflows = {w["name"]: w["id"] for w in n8n_api("GET", "/workflows?limit=250")["data"]}
+            process_id = workflows["Invoice processing · extract, verify, approve"]
+            before = len(table_rows("pipeline_errors"))
