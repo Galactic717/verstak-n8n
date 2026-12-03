@@ -196,3 +196,11 @@ def main():
         return "HTTP 401"
 
     @check("Intake", "Request without Idempotency-Key gets 400")
+    def _():
+        status, body = submit(UA)
+        assert status == 400, f"got {status} {body}"
+        return "HTTP 400"
+
+    @check("Intake", "Request with empty text gets 400")
+    def _():
+        status, _ = submit("   ", key=f"empty-{STAMP}")
