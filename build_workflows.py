@@ -263,3 +263,10 @@ REVIEW_HTML = (
 
 def run_update(name, pos, values):
     return node(name, "n8n-nodes-base.dataTable", 1.1, pos, {
+        "resource": "row", "operation": "update", "dataTableId": table("invoice_runs"),
+        **where("run_id", "={{ $('When intake starts a run').first().json.run_id }}"),
+        "columns": columns(values)})
+
+
+def build_process():
+    fields = {
