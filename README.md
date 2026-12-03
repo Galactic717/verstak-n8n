@@ -82,10 +82,6 @@ that arrive with the same new key at the same moment.
 [`tests/live_check.py`](tests/live_check.py) runs every scenario against a running n8n and writes a report.
 On n8n 2.50.6 with Gemma 4 12B Q8_0 in llama.cpp (RTX 5080), 3 December 2026:
 
-| English invoice, `$1,250.50` | `1250.5 USD`, all checks passed |
-| Reviewer approves | Run `approved`, one row in `invoice_cases` with the comment |
-| Reviewer rejects | Run `rejected`, nothing written to `invoice_cases` |
-| Model server stopped | Run `failed` with "Connection error." |
 
 Automated tests run in CI: the workflow structure, the exports matching the builder, and the source check on seven cases.
 
