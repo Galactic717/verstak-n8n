@@ -617,3 +617,11 @@ def build_form(register_id):
     link(c, "PDF attached?", "Read text from the PDF", 0)
     link(c, "PDF attached?", "Collect the text", 1)
     link(c, "Read text from the PDF", "Collect the text")
+    link(c, "Collect the text", "Any text?")
+    link(c, "Any text?", "Register the run", 0)
+    link(c, "Any text?", "Ask for the text", 1)
+    link(c, "Register the run", "Show the result")
+    return nodes, c
+
+
+# ---------------------------------------------------------------- deploy
