@@ -118,3 +118,11 @@ def where(column, value):
 
 def cond(left, op_type, operation, right="", single=False):
     c = {"id": uid(left + operation + str(right)), "leftValue": left, "rightValue": right,
+         "operator": {"type": op_type, "operation": operation}}
+    if single:
+        c["operator"]["singleValue"] = True
+    return c
+
+
+def conditions(*items, combinator="and"):
+    return {"options": {"caseSensitive": True, "leftValue": "", "typeValidation": "loose", "version": 2},
