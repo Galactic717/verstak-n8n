@@ -265,7 +265,7 @@ return [{
 EXTRACT_PROMPT = (
     "You read invoices and payment requests written in Ukrainian or English.\n"
     "Copy each value exactly as it is written in the text. Never calculate, translate or guess a value.\n"
-    "If a field is not in the text, leave it out."
+    "If a value is not written in the text, use null for it. Never invent a value."
 )
 
 REVIEW_HTML = (
