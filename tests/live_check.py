@@ -26,3 +26,10 @@ BASE = os.environ.get("N8N_URL", "http://localhost:5678").rstrip("/")
 MODEL_URL = os.environ.get("MODEL_URL", "http://127.0.0.1:9932/v1")
 API_KEY = os.environ.get("N8N_API_KEY", "")
 ENV = dict(line.split("=", 1) for line in (ROOT / ".env.local").read_text().split())
+STAMP = datetime.now().strftime("%m%d%H%M%S")
+RESULTS = []
+
+
+# ------------------------------------------------------------------ HTTP helpers
+def http(method, url, body=None, headers=None, timeout=120):
+    req = urllib.request.Request(url, method=method, data=body, headers=headers or {})
