@@ -12,3 +12,8 @@ PLACEHOLDERS = {key: f"<{key}-id>" for key in bw.NAMES}
 
 
 def without_ids(wf):
+    """Drop the values that differ per n8n instance: workflow ids and the error workflow id."""
+    wf = json.loads(json.dumps(wf))
+    wf["settings"].pop("errorWorkflow", None)
+    for node in wf["nodes"]:
+        workflow_id = node["parameters"].get("workflowId")
