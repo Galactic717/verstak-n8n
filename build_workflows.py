@@ -535,3 +535,6 @@ def build_api(register_id):
             **where("run_id", "={{ $json.query.run_id }}"), "limit": 1},
             alwaysOutputData=True),
         node("Reply with the status", "n8n-nodes-base.respondToWebhook", 1.4, (440, 380), {
+            "respondWith": "json", "responseBody": STATUS_BODY,
+            "options": {"responseCode": "={{ $json.run_id ? 200 : 404 }}"}}),
+        node("GET /review-inbox", "n8n-nodes-base.webhook", 2.1, (0, 700), {
