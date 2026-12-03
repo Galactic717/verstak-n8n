@@ -525,3 +525,6 @@ def build_api(register_id):
             "options": {"responseCode": "={{ ({ new: 202, repeat: 200, conflict: 409 })[$json.outcome] }}"}}),
         node("400 bad request", "n8n-nodes-base.respondToWebhook", 1.4, (680, 100), {
             "respondWith": "json",
+            "responseBody": "{\n  \"error\": \"Send JSON {\\\"text\\\": ...} with an Idempotency-Key header\"\n}",
+            "options": {"responseCode": 400}}),
+        node("GET /invoice-runs", "n8n-nodes-base.webhook", 2.1, (0, 380), {
