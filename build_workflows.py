@@ -40,3 +40,7 @@ NAMES = {
 }
 
 
+# Canvas layout: node name -> (x, y), sticky name -> (x, y, width, height).
+LAYOUT = {
+    # processing
+    "Note: extract": (-80, -320, 1040, 720), "Note: approve": (1000, -320, 1460, 720),
