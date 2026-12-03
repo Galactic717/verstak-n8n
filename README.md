@@ -24,3 +24,6 @@ and nothing is recorded until a person approves it.
 | [Invoice API](workflows/api.json) | 13 | `POST /webhook/invoice-intake`, `GET /webhook/invoice-runs?run_id=...`, `GET /webhook/review-inbox` |
 | [Invoice form](workflows/form.json) | 8 | Form with a text field and a PDF upload, PDF text extraction, result page |
 | [Register run](workflows/register.json) | 10 | Shared sub-workflow: SHA-256 of the text, idempotency lookup, new / repeat / conflict |
+| [Processing](workflows/process.json) | 14 | LLM extraction, check against the source, approval form, write the case |
+| [Error log](workflows/errors.json) | 2 | Error Trigger that saves failures to the `pipeline_errors` table |
+
