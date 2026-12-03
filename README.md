@@ -68,3 +68,9 @@ The model returned `18000`, which is not written anywhere in the text, so the ru
 
 ## Tested on a live instance
 
+n8n 2.50.6 on Windows 11, Gemma 4 12B Q8_0 in llama.cpp on an RTX 5080, 3 December 2026.
+One extraction takes about 1.5 s with thinking turned off.
+
+| Case | Result |
+| --- | --- |
+| New invoice through the API | `202`, run waits for approval with all checks passed |
