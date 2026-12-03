@@ -630,3 +630,8 @@ def api(method, path, body=None):
     if not key:
         raise SystemExit("Set N8N_API_KEY to an n8n API key to deploy.")
     req = urllib.request.Request(N8N + path, method=method,
+                                 data=json.dumps(body).encode() if body is not None else None,
+                                 headers={"X-N8N-API-KEY": key, "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req) as r:
+            return json.load(r)
