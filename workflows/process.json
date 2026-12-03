@@ -1,0 +1,1049 @@
+{
+  "name": "Invoice processing · extract, verify, approve",
+  "nodes": [
+    {
+      "id": "871e233d-1708-566d-8408-b9f1c6faf12f",
+      "name": "Note: extract",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -320
+      ],
+      "parameters": {
+        "content": "## 1. Extract and verify\nA local Gemma 4 12B (llama.cpp, OpenAI-compatible API) reads the text. The check step then looks for the number, amount and currency in the original text, so a value the model made up never reaches a reviewer.",
+        "width": 1040,
+        "height": 720,
+        "color": 7
+      }
+    },
+    {
+      "id": "133c57d8-3edc-5b71-928c-4c8f07986960",
+      "name": "Note: approve",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1000,
+        -320
+      ],
+      "parameters": {
+        "content": "## 2. Human approval\nThe run pauses on a form protected by the reviewer login. Only an approved run is written to `invoice_cases`, and the upsert by run_id keeps it to one row.",
+        "width": 1460,
+        "height": 720,
+        "color": 4
+      }
+    },
+    {
+      "id": "1ddf1eb0-46d6-5d4a-a729-f2a5dfedea40",
+      "name": "When intake starts a run",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "061fd151-0cdd-5500-84eb-207456200c9c",
+      "name": "Mark as extracting",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "fa1BIN4QZdp3ouZM",
+          "mode": "list",
+          "cachedResultName": "invoice_runs",
+          "cachedResultUrl": "/projects/Mq3o22OZHPj8KdI1/datatables/fa1BIN4QZdp3ouZM"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "run_id",
+              "condition": "eq",
+              "keyValue": "={{ $('When intake starts a run').first().json.run_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "extracting"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "7cd57fdc-f6d2-515e-854c-18564c5275e7",
+      "name": "Extract invoice fields",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "text": "={{ $('When intake starts a run').first().json.source_text }}",
+        "schemaType": "fromAttributes",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "document_number",
+              "type": "string",
+              "required": false,
+              "description": "Invoice or request number exactly as written, e.g. INV-2026-0412"
+            },
+            {
+              "name": "vendor",
+              "type": "string",
+              "required": false,
+              "description": "Company or person that issued the invoice"
+            },
+            {
+              "name": "amount",
+              "type": "number",
+              "required": false,
+              "description": "Total amount to pay as written in the text"
+            },
+            {
+              "name": "currency",
+              "type": "string",
+              "required": false,
+              "description": "Currency as ISO 4217 code: UAH, USD or EUR"
+            },
+            {
+              "name": "due_date",
+              "type": "string",
+              "required": false,
+              "description": "Payment due date exactly as written"
+            }
+          ]
+        },
+        "options": {
+          "systemPromptTemplate": "You read invoices and payment requests written in Ukrainian or English.\nCopy each value exactly as it is written in the text. Never calculate, translate or guess a value.\nIf a field is not in the text, leave it out."
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "a9e46392-0ff1-5da0-9b2a-e03a914283d0",
+      "name": "Gemma 4 12B (local)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        500,
+        220
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gemma-4-12b-it-Q8_0",
+          "mode": "id"
+        },
+        "responsesApiEnabled": false,
+        "options": {
+          "temperature": 0,
+          "timeout": 120000,
+          "maxRetries": 1,
+          "extraBody": "{\n  \"chat_template_kwargs\": {\"enable_thinking\": false}\n}"
+        }
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "oR17zCvrU8bp1JE6",
+          "name": "Local Gemma 4 12B (llama.cpp)"
+        }
+      }
+    },
+    {
+      "id": "0bf98541-8eb1-59cf-bec1-fb4ff38e6210",
+      "name": "Check against the source",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Why Code: amounts appear as \"18 450,00\", \"1,250.50\" or \"18450\" and currencies as \"грн\", \"₴\" or \"UAH\",\n// so every value is normalised before it is compared with the original text.\nconst run = $('When intake starts a run').first().json;\nconst text = String(run.source_text ?? '');\nconst upperText = text.toUpperCase();\nconst found = $input.first().json.output ?? {};\n\nconst squash = (v) => String(v ?? '').toUpperCase().replace(/[\\s '\"«»„“”]/g, '');\nconst parseAmount = (raw) => {\n  const s = String(raw).replace(/[\\s ']/g, '');\n  const m = s.match(/^(.*?)(?:[.,](\\d{1,2}))?$/);\n  return Number(m[1].replace(/[.,]/g, '') + (m[2] ? '.' + m[2] : ''));\n};\nconst CURRENCIES = {\n  UAH: ['UAH', 'ГРН', '₴', 'ГРИВ'],\n  USD: ['USD', '$', 'ДОЛ', 'DOLLAR'],\n  EUR: ['EUR', '€', 'ЄВРО', 'EURO'],\n};\n\nconst problems = [];\nconst checks = {};\n\nconst documentNumber = found.document_number ? String(found.document_number).trim() : null;\nchecks.document_number = !!documentNumber && squash(documentNumber).length >= 3\n  && squash(text).includes(squash(documentNumber));\nif (!checks.document_number) problems.push(documentNumber ? `number ${documentNumber} is not in the text` : 'no document number');\n\nconst amount = found.amount === undefined || found.amount === null || found.amount === ''\n  ? null : (typeof found.amount === 'number' ? found.amount : parseAmount(found.amount));\nconst amountsInText = (text.match(/\\d+(?:[\\s .,']\\d{3})*(?:[.,]\\d{1,2})?/g) ?? []).map(parseAmount);\nchecks.amount = Number.isFinite(amount) && amountsInText.some((a) => Math.abs(a - amount) < 0.005);\nif (!checks.amount) problems.push(amount === null ? 'no amount' : `amount ${amount} is not in the text`);\n\nconst rawCurrency = squash(found.currency);\nconst currency = Object.keys(CURRENCIES).find((code) => code === rawCurrency\n  || CURRENCIES[code].some((word) => rawCurrency.startsWith(word))) ?? null;\nchecks.currency = !!currency && CURRENCIES[currency].some((word) => upperText.includes(word));\nif (!checks.currency) problems.push(found.currency ? `currency ${found.currency} is not in the text` : 'no currency');\n\nconst vendor = found.vendor ? String(found.vendor).trim() : null;\nconst vendorCore = squash(vendor).replace(/^(ТОВ|ФОП|ПП|ПАТ|АТ|LLC|LTD|INC)/, '');\nchecks.vendor = vendor ? squash(text).includes(vendorCore) : null;\n\nconst dueDate = found.due_date ? String(found.due_date).trim() : null;\nchecks.due_date = dueDate ? text.includes(dueDate) : null;\n\nreturn [{\n  json: {\n    run_id: run.run_id,\n    document_number: documentNumber,\n    vendor,\n    amount,\n    currency,\n    due_date: dueDate,\n    checks,\n    verified: checks.document_number && checks.amount && checks.currency,\n    problems,\n  },\n}];\n"
+      },
+      "notes": "Why Code: number and currency formats need normalising before the comparison."
+    },
+    {
+      "id": "3f8ef85e-6417-56c9-99df-54559d91cce2",
+      "name": "Mark extraction failed",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "fa1BIN4QZdp3ouZM",
+          "mode": "list",
+          "cachedResultName": "invoice_runs",
+          "cachedResultUrl": "/projects/Mq3o22OZHPj8KdI1/datatables/fa1BIN4QZdp3ouZM"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "run_id",
+              "condition": "eq",
+              "keyValue": "={{ $('When intake starts a run').first().json.run_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "failed",
+            "error": "={{ String($json.error?.message ?? $json.error ?? 'extraction failed') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "error",
+              "displayName": "error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "3fdb67cd-f7ce-52d3-ad18-afc5b8f18d45",
+      "name": "All key fields found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1060,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1ed5af97-6a73-5e3b-943c-2d03efb014f8",
+              "leftValue": "={{ $json.verified }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "22733b20-c5c7-571a-b6e9-77f6e3981215",
+      "name": "Save fields, wait for reviewer",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1300,
+        -100
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "fa1BIN4QZdp3ouZM",
+          "mode": "list",
+          "cachedResultName": "invoice_runs",
+          "cachedResultUrl": "/projects/Mq3o22OZHPj8KdI1/datatables/fa1BIN4QZdp3ouZM"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "run_id",
+              "condition": "eq",
+              "keyValue": "={{ $('When intake starts a run').first().json.run_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "waiting_approval",
+            "document_number": "={{ $json.document_number }}",
+            "vendor": "={{ $json.vendor }}",
+            "amount": "={{ $json.amount }}",
+            "currency": "={{ $json.currency }}",
+            "due_date": "={{ $json.due_date }}",
+            "checks": "={{ JSON.stringify($json.checks) }}",
+            "review_url": "={{ $execution.resumeFormUrl }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "document_number",
+              "displayName": "document_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "vendor",
+              "displayName": "vendor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "amount",
+              "displayName": "amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "currency",
+              "displayName": "currency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "due_date",
+              "displayName": "due_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "checks",
+              "displayName": "checks",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "review_url",
+              "displayName": "review_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "f64e2d35-aaf2-53c9-a810-45cb66c50166",
+      "name": "Mark needs correction",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1300,
+        160
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "fa1BIN4QZdp3ouZM",
+          "mode": "list",
+          "cachedResultName": "invoice_runs",
+          "cachedResultUrl": "/projects/Mq3o22OZHPj8KdI1/datatables/fa1BIN4QZdp3ouZM"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "run_id",
+              "condition": "eq",
+              "keyValue": "={{ $('When intake starts a run').first().json.run_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "needs_correction",
+            "document_number": "={{ $json.document_number }}",
+            "vendor": "={{ $json.vendor }}",
+            "amount": "={{ $json.amount }}",
+            "currency": "={{ $json.currency }}",
+            "due_date": "={{ $json.due_date }}",
+            "checks": "={{ JSON.stringify($json.checks) }}",
+            "error": "={{ $('Check against the source').first().json.problems.join('; ') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "document_number",
+              "displayName": "document_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "vendor",
+              "displayName": "vendor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "amount",
+              "displayName": "amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "currency",
+              "displayName": "currency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "due_date",
+              "displayName": "due_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "checks",
+              "displayName": "checks",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "error",
+              "displayName": "error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "416860d1-5959-5cb1-bac2-465ee1fd9084",
+      "name": "Reviewer decision",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        -100
+      ],
+      "parameters": {
+        "resume": "form",
+        "incomingAuthentication": "basicAuth",
+        "formTitle": "=Approve invoice {{ $('Check against the source').first().json.document_number }}?",
+        "formDescription": "=Run {{ $('Check against the source').first().json.run_id }}",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Summary",
+              "fieldType": "html",
+              "html": "=<table style=\"width:100%;border-collapse:collapse;font-size:15px\"><tr><td>Document</td><td><b>{{ $('Check against the source').first().json.document_number }}</b></td></tr><tr><td>Vendor</td><td>{{ $('Check against the source').first().json.vendor ?? '-' }} {{ $('Check against the source').first().json.checks.vendor === false ? '(not found in text)' : '' }}</td></tr><tr><td>Amount</td><td><b>{{ Number($('Check against the source').first().json.amount).toLocaleString('uk-UA', { minimumFractionDigits: 2 }) }} {{ $('Check against the source').first().json.currency }}</b></td></tr><tr><td>Due date</td><td>{{ $('Check against the source').first().json.due_date ?? '-' }}</td></tr><tr><td>Checks</td><td>number, amount and currency were found in the original text</td></tr></table><p style=\"margin-top:16px;font-size:13px;color:#555\">Original text:<br>{{ $('When intake starts a run').first().json.source_text.slice(0, 600).replace(/</g, '&lt;') }}</p>"
+            },
+            {
+              "fieldLabel": "Decision",
+              "fieldType": "radio",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Approve"
+                  },
+                  {
+                    "option": "Reject"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Comment",
+              "fieldType": "textarea",
+              "placeholder": "Optional note for the accountant"
+            }
+          ]
+        },
+        "limitWaitTime": true,
+        "resumeAmount": 7,
+        "resumeUnit": "days",
+        "options": {
+          "appendAttribution": false,
+          "respondWithOptions": {
+            "values": {
+              "respondWith": "text",
+              "formSubmittedText": "Decision saved. The run status is updated."
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "hklPFsoOqtgUKHAo",
+          "name": "Reviewer inbox login"
+        }
+      },
+      "webhookId": "470e5bde-f923-58be-9efd-da797b918b3b"
+    },
+    {
+      "id": "79b9cb69-ff22-5d0c-af8d-eab3680654e7",
+      "name": "Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1780,
+        -100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ac64ab3d-3392-5bfe-b5f7-11b716ffa5cc",
+              "leftValue": "={{ $json.Decision }}",
+              "rightValue": "Approve",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "da166ea5-f76f-5aef-b5c9-347e4c3c9180",
+      "name": "Record the approved case",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2020,
+        -160
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "value": "NCRGFEPDRQ3OBy19",
+          "mode": "list",
+          "cachedResultName": "invoice_cases",
+          "cachedResultUrl": "/projects/Mq3o22OZHPj8KdI1/datatables/NCRGFEPDRQ3OBy19"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "run_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Check against the source').first().json.run_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "run_id": "={{ $('Check against the source').first().json.run_id }}",
+            "document_number": "={{ $('Check against the source').first().json.document_number }}",
+            "vendor": "={{ $('Check against the source').first().json.vendor }}",
+            "amount": "={{ $('Check against the source').first().json.amount }}",
+            "currency": "={{ $('Check against the source').first().json.currency }}",
+            "due_date": "={{ $('Check against the source').first().json.due_date }}",
+            "approved_at": "={{ $now.toISO() }}",
+            "reviewer_comment": "={{ $('Reviewer decision').first().json.Comment ?? '' }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "run_id",
+              "displayName": "run_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "document_number",
+              "displayName": "document_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "vendor",
+              "displayName": "vendor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "amount",
+              "displayName": "amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "currency",
+              "displayName": "currency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "due_date",
+              "displayName": "due_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "approved_at",
+              "displayName": "approved_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "reviewer_comment",
+              "displayName": "reviewer_comment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "fdcb8630-d349-5cda-9264-f1f6987a28b1",
+      "name": "Mark approved",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2260,
+        -160
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "fa1BIN4QZdp3ouZM",
+          "mode": "list",
+          "cachedResultName": "invoice_runs",
+          "cachedResultUrl": "/projects/Mq3o22OZHPj8KdI1/datatables/fa1BIN4QZdp3ouZM"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "run_id",
+              "condition": "eq",
+              "keyValue": "={{ $('When intake starts a run').first().json.run_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "approved",
+            "reviewer_comment": "={{ $('Reviewer decision').first().json.Comment ?? '' }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "reviewer_comment",
+              "displayName": "reviewer_comment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "c4496ead-5ebd-5588-b9ca-7902f6e155d3",
+      "name": "Mark rejected",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2020,
+        60
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "fa1BIN4QZdp3ouZM",
+          "mode": "list",
+          "cachedResultName": "invoice_runs",
+          "cachedResultUrl": "/projects/Mq3o22OZHPj8KdI1/datatables/fa1BIN4QZdp3ouZM"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "run_id",
+              "condition": "eq",
+              "keyValue": "={{ $('When intake starts a run').first().json.run_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "rejected",
+            "reviewer_comment": "={{ $('Reviewer decision').first().json.Comment ?? '' }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "reviewer_comment",
+              "displayName": "reviewer_comment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When intake starts a run": {
+      "main": [
+        [
+          {
+            "node": "Mark as extracting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark as extracting": {
+      "main": [
+        [
+          {
+            "node": "Extract invoice fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemma 4 12B (local)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Extract invoice fields",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract invoice fields": {
+      "main": [
+        [
+          {
+            "node": "Check against the source",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark extraction failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check against the source": {
+      "main": [
+        [
+          {
+            "node": "All key fields found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All key fields found?": {
+      "main": [
+        [
+          {
+            "node": "Save fields, wait for reviewer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark needs correction",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save fields, wait for reviewer": {
+      "main": [
+        [
+          {
+            "node": "Reviewer decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reviewer decision": {
+      "main": [
+        [
+          {
+            "node": "Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved?": {
+      "main": [
+        [
+          {
+            "node": "Record the approved case",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark rejected",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record the approved case": {
+      "main": [
+        [
+          {
+            "node": "Mark approved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all",
+    "timezone": "Europe/Kyiv",
+    "errorWorkflow": "8KAJ23SvI7gR2IwJ"
+  }
+}
