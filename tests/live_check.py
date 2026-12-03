@@ -168,3 +168,10 @@ def check(area, name):
         except AssertionError as e:
             ok, detail = False, str(e)
         except Exception as e:  # report and keep going
+            ok, detail = False, f"{type(e).__name__}: {e}"
+        RESULTS.append((area, name, ok, detail, time.time() - start))
+        print(("PASS " if ok else "FAIL ") + f"{area} | {name} | {detail}")
+        return fn
+    return wrap
+
+
