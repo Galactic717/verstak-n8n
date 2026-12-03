@@ -74,3 +74,7 @@ One extraction takes about 1.5 s with thinking turned off.
 | Case | Result |
 | --- | --- |
 | New invoice through the API | `202`, run waits for approval with all checks passed |
+| Same key, same text | `200`, the same `run_id`, `duplicate: true` |
+| Same key, different text | `409` |
+| No `Idempotency-Key` | `400` |
+| PDF through the form | Text read from the PDF, fields extracted, run waits for approval |
