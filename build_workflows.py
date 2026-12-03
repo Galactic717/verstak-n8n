@@ -482,3 +482,9 @@ def build_register(process_id):
     link(c, "New, repeat or conflict?", "Outcome: conflict", 2)
     link(c, "Save the new run", "Start processing")
     link(c, "Start processing", "Outcome: new")
+    return nodes, c
+
+
+# ---------------------------------------------------------------- HTTP API: intake, status, reviewer inbox
+HTTP_BODY = (
+    "={{ $json.outcome === 'conflict' ? { error: 'Idempotency-Key was already used for a different request', "
