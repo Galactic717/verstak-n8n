@@ -79,3 +79,13 @@ def apply_layout(nodes):
         if not spot:
             continue
         n["position"] = [spot[0], spot[1]]
+        if len(spot) == 4:
+            n["parameters"]["width"], n["parameters"]["height"] = spot[2], spot[3]
+    return nodes
+
+
+def uid(seed: str) -> str:
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, "invoice-approval/" + seed))
+
+
+def node(name, type_, version, pos, params, **extra):
