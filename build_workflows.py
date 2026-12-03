@@ -184,3 +184,10 @@ def build_errors():
 VERIFY_JS = r"""// Why Code: amounts appear as "18 450,00", "1,250.50" or "18450" and currencies as "грн", "₴" or "UAH",
 // so every value is normalised before it is compared with the original text.
 const run = $('When intake starts a run').first().json;
+const text = String(run.source_text ?? '');
+const upperText = text.toUpperCase();
+const found = $input.first().json.output ?? {};
+
+const squash = (v) => String(v ?? '').toUpperCase().replace(/[\s '"«»„“”]/g, '');
+const parseAmount = (raw) => {
+  const s = String(raw).replace(/[\s ']/g, '');
