@@ -39,3 +39,13 @@ which also deploys them through the n8n API.
 **The check in action.** The text said "вісімнадцять тисяч гривень" (eighteen thousand hryvnias in words).
 The model returned `18000`, which is not written anywhere in the text, so the run did not go to a reviewer.
 
+![Source check output](docs/03-guard-check.png)
+
+**Register run:** the shared idempotency step that the API and the form both call.
+
+![Register run workflow](docs/04-register-run-workflow.png)
+
+**Invoice API** and **Invoice form**
+
+![API workflow](docs/05-api-workflow.png)
+
