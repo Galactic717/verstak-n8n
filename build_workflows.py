@@ -358,3 +358,8 @@ def build_process():
                 "reviewer_comment": f"={{{{ {decided}.Comment ?? '' }}}}",
             })}),
         run_update("Mark approved", (2100, -280), {
+            "status": "approved", "reviewer_comment": f"={{{{ {decided}.Comment ?? '' }}}}"}),
+        run_update("Mark rejected", (1880, -60), {
+            "status": "rejected", "reviewer_comment": f"={{{{ {decided}.Comment ?? '' }}}}"}),
+    ]
+    c = {}
