@@ -596,3 +596,6 @@ def build_form(register_id):
                            "? $json.text : ''].filter(Boolean).join('\\n').trim() }}"),
         ]),
         node("Any text?", "n8n-nodes-base.if", 2.2, (880, 0), {
+            "conditions": conditions(cond("={{ $json.text }}", "string", "notEmpty", single=True)),
+            "options": {}}),
+        call_workflow("Register the run", (1200, -100), register_id, "register", {
