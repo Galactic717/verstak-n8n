@@ -293,3 +293,9 @@ def main():
         state["form_run"] = re.search(r"run-\d+", message).group(0)
         return f"{title}: {state['form_run']}"
 
+    @check("Form", "Sending the same text again shows the existing run")
+    def _():
+        title, message = submit_form(state["form_text"])
+        assert title == "Already sent" and state["form_run"] in message, f"{title} {message}"
+        return f"{title}: {state['form_run']}"
+
