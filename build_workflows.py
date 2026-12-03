@@ -55,6 +55,8 @@ LAYOUT = {
     "Resolve the idempotency key": (480, 0), "Find a run with this key": (720, 0),
     "New, repeat or conflict?": (960, 0), "Save the new run": (1200, -240), "First run with this key": (1440, -240),
     "Did this request win?": (1680, -240), "Start processing": (1920, -340), "Outcome: new": (2160, -340),
+    "Remove the duplicate row": (1920, -140), "Answer with the first run": (2160, -140),
+    "Outcome: repeat": (1200, 60), "Outcome: conflict": (1200, 240),
     # api
     "Note: intake": (-80, -300, 1240, 560), "Note: status": (-80, 300, 1240, 300),
     "Note: inbox": (-80, 640, 1240, 300),
