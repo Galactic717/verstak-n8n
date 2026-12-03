@@ -604,3 +604,6 @@ def build_form(register_id):
             "operation": "completion", "respondWith": "text",
             "completionTitle": "={{ $json.outcome === 'new' ? 'Invoice received' : 'Already sent' }}",
             "completionMessage": "={{ $json.outcome === 'new' ? 'Run ' + $json.run_id + ' is being checked and "
+                                 "will go to a reviewer.' : 'This invoice was already sent as ' + $json.run_id + "
+                                 "' (status: ' + $json.status + ').' }}",
+            "options": {}}, webhookId=uid("form-result")),
