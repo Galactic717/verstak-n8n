@@ -574,3 +574,7 @@ def build_form(register_id):
                "The shared step registers the run, then the page shows its id. "
                "Sending the same text twice returns the run that already exists.", 7),
         node("Invoice form", "n8n-nodes-base.formTrigger", 2.5, (0, 0), {
+            "formTitle": "Send an invoice for approval",
+            "formDescription": "Paste the invoice text or attach the PDF. "
+                               "A reviewer approves it before anything is recorded.",
+            "formFields": {"values": [
