@@ -253,3 +253,7 @@ REVIEW_HTML = (
     "<tr><td>Document</td><td><b>{{ $json.document_number }}</b></td></tr>"
     "<tr><td>Vendor</td><td>{{ $json.vendor ?? '-' }} {{ $json.checks.vendor === false ? '(not found in text)' : '' }}</td></tr>"
     "<tr><td>Amount</td><td><b>{{ Number($json.amount).toLocaleString('uk-UA', { minimumFractionDigits: 2 }) }} {{ $json.currency }}</b></td></tr>"
+    "<tr><td>Due date</td><td>{{ $json.due_date ?? '-' }}</td></tr>"
+    "<tr><td>Checks</td><td>number, amount and currency were found in the original text</td></tr>"
+    "</table>"
+    "<p style=\"margin-top:16px;font-size:13px;color:#555\">Original text:<br>"
