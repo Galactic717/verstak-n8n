@@ -172,3 +172,12 @@ def build_errors():
                 "workflow": "={{ $json.workflow.name }}",
                 "node": "={{ $json.execution.lastNodeExecuted }}",
                 "message": "={{ $json.execution.error.message }}",
+                "execution_url": "={{ $json.execution.url }}",
+            })}),
+    ]
+    c = {}
+    link(c, "On any pipeline error", "Log the error")
+    return workflow(NAMES["errors"], nodes, c)
+
+
+# ---------------------------------------------------------------- processing
