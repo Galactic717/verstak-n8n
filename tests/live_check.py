@@ -414,3 +414,6 @@ def report():
     ]
     for i, (area, name, ok, detail, seconds) in enumerate(RESULTS, 1):
         detail = detail.replace("|", "\\|")
+        lines.append(f"| {i} | {area} | {name} | {'pass' if ok else '**fail**'} | {detail} | {seconds:.1f} s |")
+    out = ROOT / "docs" / ("live-check-model-down.md" if "--model-down" in sys.argv else "live-check.md")
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
