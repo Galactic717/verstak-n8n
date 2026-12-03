@@ -168,3 +168,7 @@ def build_errors():
         node("Log the error", "n8n-nodes-base.dataTable", 1.1, (260, 0), {
             "resource": "row", "operation": "insert", "dataTableId": table("pipeline_errors"),
             "columns": columns({
+                "at": "={{ $now.toISO() }}",
+                "workflow": "={{ $json.workflow.name }}",
+                "node": "={{ $json.execution.lastNodeExecuted }}",
+                "message": "={{ $json.execution.error.message }}",
