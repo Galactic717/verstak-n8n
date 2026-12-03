@@ -451,3 +451,7 @@ def build_register(process_id):
             "resource": "row", "operation": "insert", "dataTableId": table("invoice_runs"),
             "columns": columns({
                 "run_id": "={{ 'run-' + $execution.id }}",
+                "status": "received",
+                "channel": f"={{{{ {resolved}.channel }}}}",
+                "idempotency_key": f"={{{{ {resolved}.idempotency_key }}}}",
+                "fingerprint": f"={{{{ {resolved}.fingerprint }}}}",
