@@ -256,3 +256,7 @@ def main():
     def _():
         body = wait_for(state["ua"])
         assert body.get("status") == "waiting_approval", body
+        assert body["document_number"] == f"UA-{STAMP}" and body["amount"] == 18450 and body["currency"] == "UAH", body
+        assert all(body["checks"].values()), body["checks"]
+        return f"UA-{STAMP}, 18450 UAH, due {body['due_date']}"
+
