@@ -5,3 +5,8 @@
                                               and check that the failure reaches the error log
     python tests/live_check.py --model-down   run while the model server is stopped: runs must end as failed
 
+Needs N8N_API_KEY (to read data tables and, with --chaos, to unpublish a workflow) and .env.local with
+INTAKE_KEY, REVIEWER_USER and REVIEWER_PASSWORD. Optional: N8N_URL, MODEL_URL, N8N_VERSION.
+Every run uses fresh invoice numbers, so it can be repeated on the same instance.
+"""
+import base64
