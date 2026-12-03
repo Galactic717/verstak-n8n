@@ -279,6 +279,10 @@ EXTRACT_FIELDS = [
 ]
 EXTRACT_SCHEMA = json.dumps({
     "type": "object",
+    "properties": {name: {"type": [kind, "null"], "description": text} for name, kind, text in EXTRACT_FIELDS},
+    "required": [name for name, _, _ in EXTRACT_FIELDS],
+    "additionalProperties": False,
+}, indent=2)
 
 REVIEW_HTML = (
     "=<table style=\"width:100%;border-collapse:collapse;font-size:15px\">"
