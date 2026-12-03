@@ -204,3 +204,9 @@ def main():
     @check("Intake", "Request with empty text gets 400")
     def _():
         status, _ = submit("   ", key=f"empty-{STAMP}")
+        assert status == 400, f"got {status}"
+        return "HTTP 400"
+
+    @check("Intake", "New invoice is accepted with 202 and a status URL")
+    def _():
+        status, body = submit(UA, key=f"ua-{STAMP}")
