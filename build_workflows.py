@@ -554,3 +554,8 @@ def build_api(register_id):
     ]
     c = {}
     link(c, "POST /invoice-intake", "Read the request")
+    link(c, "Read the request", "Key and text present?")
+    link(c, "Key and text present?", "Register the run", 0)
+    link(c, "Key and text present?", "400 bad request", 1)
+    link(c, "Register the run", "Reply to the client")
+    link(c, "GET /invoice-runs", "Look up the run")
