@@ -20,7 +20,6 @@ and nothing is recorded until a person approves it.
 - A repeated request returns the run that already exists, the same key with different text gets `409`,
   and eight parallel requests with one new key still create a single run.
 - A reviewer inbox page lists runs waiting for approval, and a status endpoint shows any run to the client that sent it.
-- If the model is down, the run is marked `failed` with the error instead of hanging. Unexpected errors go to an error log table.
 
 ## Workflows
 
