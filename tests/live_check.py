@@ -221,3 +221,10 @@ def main():
         return f"HTTP 200, {body['run_id']}, duplicate"
 
     @check("Intake", "Same key with different text gets 409")
+    def _():
+        status, body = submit(UA + " Змінено.", key=f"ua-{STAMP}")
+        assert status == 409, f"got {status} {body}"
+        return "HTTP 409"
+
+    @check("Intake", "8 parallel requests with one new key create one run")
+    def _():
