@@ -652,6 +652,9 @@ def build_form(register_id):
                 "at": "={{ $now.toISO() }}",
                 "workflow": "={{ $workflow.name }}",
                 "node": "Read text from the PDF",
+                "message": "={{ String($json.error?.message ?? $json.error ?? 'unreadable PDF') }}",
+                "execution_url": "={{ '/workflow/' + $workflow.id + '/executions/' + $execution.id }}",
+            })}),
         set_node("Collect the text", (660, 0), [
             assign("text", "={{ [$('Invoice form').first().json.text, $json.text !== $('Invoice form').first().json.text "
                            "? $json.text : ''].filter(Boolean).join('\\n').trim() }}"),
