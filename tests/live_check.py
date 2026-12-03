@@ -373,3 +373,8 @@ def main():
             workflows = {w["name"]: w["id"] for w in n8n_api("GET", "/workflows?limit=250")["data"]}
             process_id = workflows["Invoice processing · extract, verify, approve"]
             before = len(table_rows("pipeline_errors"))
+            n8n_api("POST", f"/workflows/{process_id}/deactivate")
+            try:
+                first, _ = submit(f"Invoice CH-{STAMP} total 10,00 UAH", key=f"chaos-{STAMP}")
+            finally:
+                time.sleep(1)
