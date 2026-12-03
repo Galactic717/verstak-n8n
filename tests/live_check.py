@@ -139,3 +139,7 @@ def simple_pdf(lines):
     """A one-page PDF with Helvetica text, enough for n8n's PDF text extraction."""
     def esc(s):
         return s.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+    stream = "BT /F1 12 Tf 16 TL 72 760 Td " + " ".join(f"({esc(line)}) '" for line in lines) + " ET"
+    objects = [
+        "<< /Type /Catalog /Pages 2 0 R >>",
+        "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
