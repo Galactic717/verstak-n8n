@@ -447,3 +447,7 @@ def build_register(process_id):
                                                "boolean", "true", single=True)),
                  "renameOutput": True, "outputKey": "conflict"},
             ]}, "options": {}}),
+        node("Save the new run", "n8n-nodes-base.dataTable", 1.1, (1120, -160), {
+            "resource": "row", "operation": "insert", "dataTableId": table("invoice_runs"),
+            "columns": columns({
+                "run_id": "={{ 'run-' + $execution.id }}",
