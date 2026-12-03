@@ -19,3 +19,8 @@ ENV = dict(line.split("=", 1) for line in (Path(__file__).parent / ".env.local")
 
 
 def call(method, url, body=None, headers=None):
+    req = urllib.request.Request(url, method=method, data=body, headers=headers or {})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            return r.status, r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
