@@ -398,3 +398,9 @@ return [{ json: { html } }];
 STATUS_BODY = (
     "={{ $json.run_id ? { run_id: $json.run_id, status: $json.status, document_number: $json.document_number, "
     "vendor: $json.vendor, amount: $json.amount, currency: $json.currency, due_date: $json.due_date, "
+    "checks: $json.checks ? JSON.parse($json.checks) : null, error: $json.error } : { error: 'run not found' } }}"
+)
+
+
+def call_workflow(name, pos, target_id, target_key, inputs, wait=True):
+    schema = [{"id": k, "displayName": k, "required": False, "defaultMatch": False, "display": True,
