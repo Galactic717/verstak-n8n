@@ -327,9 +327,6 @@ def build_process():
         run_update("Mark as extracting", (220, 0), {"status": "extracting"}),
         node("Extract invoice fields", "@n8n/n8n-nodes-langchain.informationExtractor", 1.2, (440, 0), {
             "text": "={{ $('When intake starts a run').first().json.source_text }}",
-                {"name": "vendor", "type": "string", "required": False,
-                 "description": "Company or person that issued the invoice"},
-                {"name": "amount", "type": "number", "required": False,
                  "description": "Total amount to pay as written in the text"},
                 {"name": "currency", "type": "string", "required": False,
                  "description": "Currency as ISO 4217 code: UAH, USD or EUR"},
