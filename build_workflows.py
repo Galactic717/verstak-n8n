@@ -440,6 +440,8 @@ def call_workflow(name, pos, target_id, target_key, inputs, wait=True, **extra):
 # ---------------------------------------------------------------- shared: register a run
 def build_register(process_id):
     resolved = "$('Resolve the idempotency key').first().json"
+    saved = "$('Save the new run').first().json"
+    first = "$('First run with this key').first().json"
     nodes = [
         sticky("Note: register", (-60, -260), (1840, 660),
                "## Shared step: register a run\nThe API and the form both call this sub-workflow. "
