@@ -327,3 +327,6 @@ def build_process():
             "error": "={{ $('Check against the source').first().json.problems.join('; ') }}"}),
         node("Reviewer decision", "n8n-nodes-base.wait", 1.1, (1440, -180), {
             "resume": "form", "incomingAuthentication": "basicAuth",
+            "formTitle": "=Approve invoice {{ $('Check against the source').first().json.document_number }}?",
+            "formDescription": "=Run {{ $('Check against the source').first().json.run_id }}",
+            "formFields": {"values": [
