@@ -78,6 +78,10 @@ class WorkflowBuildTest(unittest.TestCase):
         wf = self.workflows["errors"]
         check = next(n for n in wf["nodes"] if n["name"] == "Did a run fail to start?")
         self.assertEqual(check["parameters"]["conditions"]["conditions"][0]["rightValue"], bw.NAMES["register"])
+        branch = wf["connections"]["Did a run fail to start?"]["main"][0]
+        self.assertEqual([t["node"] for t in branch], ["Remove the run that did not start"])
+
+    def test_every_extracted_field_may_be_null(self):
 
 if __name__ == "__main__":
     unittest.main()
