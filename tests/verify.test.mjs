@@ -43,3 +43,9 @@ test('a document number that is not in the text is rejected', () => {
 });
 
 test('a currency the text does not mention is rejected', () => {
+  const result = check('Invoice A-7 total 1 200,00, due 01.01.2027', { document_number: 'A-7', amount: 1200, currency: 'EUR' });
+  assert.equal(result.checks.currency, false);
+  assert.equal(result.verified, false);
+});
+
+test('US number format and the dollar sign are understood', () => {
