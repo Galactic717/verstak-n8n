@@ -69,6 +69,8 @@ class WorkflowBuildTest(unittest.TestCase):
         links = self.workflows["register"]["connections"]
         won = links["Did this request win?"]["main"]
         self.assertEqual([t["node"] for t in won[0]], ["Start processing"])
+        self.assertEqual([t["node"] for t in won[1]], ["Remove the duplicate row"])
+        self.assertEqual(links["Answer with the first run"]["main"][0][0]["node"], "New, repeat or conflict?")
 
 if __name__ == "__main__":
     unittest.main()
