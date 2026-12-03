@@ -610,3 +610,10 @@ def build_form(register_id):
         node("Ask for the text", "n8n-nodes-base.form", 1, (1100, 100), {
             "operation": "completion", "respondWith": "text", "completionTitle": "Nothing to send",
             "completionMessage": "Paste the invoice text or attach a PDF that has a text layer.",
+            "options": {}}, webhookId=uid("form-empty")),
+    ]
+    c = {}
+    link(c, "Invoice form", "PDF attached?")
+    link(c, "PDF attached?", "Read text from the PDF", 0)
+    link(c, "PDF attached?", "Collect the text", 1)
+    link(c, "Read text from the PDF", "Collect the text")
