@@ -206,3 +206,6 @@ const checks = {};
 const documentNumber = found.document_number ? String(found.document_number).trim() : null;
 checks.document_number = !!documentNumber && squash(documentNumber).length >= 3
   && squash(text).includes(squash(documentNumber));
+if (!checks.document_number) problems.push(documentNumber ? `number ${documentNumber} is not in the text` : 'no document number');
+
+const amount = found.amount === undefined || found.amount === null || found.amount === ''
