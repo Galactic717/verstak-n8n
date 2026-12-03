@@ -327,10 +327,6 @@ def build_process():
         run_update("Mark as extracting", (220, 0), {"status": "extracting"}),
         node("Extract invoice fields", "@n8n/n8n-nodes-langchain.informationExtractor", 1.2, (440, 0), {
             "text": "={{ $('When intake starts a run').first().json.source_text }}",
-            "schemaType": "fromAttributes",
-            "attributes": {"attributes": [
-                {"name": "document_number", "type": "string", "required": False,
-                 "description": "Invoice or request number exactly as written, e.g. INV-2026-0412"},
                 {"name": "vendor", "type": "string", "required": False,
                  "description": "Company or person that issued the invoice"},
                 {"name": "amount", "type": "number", "required": False,
