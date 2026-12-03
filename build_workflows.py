@@ -154,3 +154,7 @@ def link(connections, src, dst, out=0, kind="main"):
 
 def workflow(name, nodes, connections, error_workflow=None):
     settings = {"executionOrder": "v1", "saveManualExecutions": True,
+                "saveDataSuccessExecution": "all", "saveDataErrorExecution": "all",
+                "timezone": "Europe/Kyiv"}
+    if error_workflow:
+        settings["errorWorkflow"] = error_workflow
