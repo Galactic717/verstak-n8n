@@ -35,3 +35,8 @@ def basic():
 def main():
     cmd, *args = sys.argv[1:]
     if cmd == "submit":
+        key, text = args
+        headers = {"Content-Type": "application/json", "X-Intake-Key": ENV["INTAKE_KEY"]}
+        if key != "-":
+            headers["Idempotency-Key"] = key
+        print(*call("POST", f"{BASE}/webhook/invoice-intake", json.dumps({"text": text}).encode(), headers))
