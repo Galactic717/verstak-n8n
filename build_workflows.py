@@ -237,3 +237,14 @@ return [{
     due_date: dueDate,
     checks,
     verified: checks.document_number && checks.amount && checks.currency,
+    problems,
+  },
+}];
+"""
+
+EXTRACT_PROMPT = (
+    "You read invoices and payment requests written in Ukrainian or English.\n"
+    "Copy each value exactly as it is written in the text. Never calculate, translate or guess a value.\n"
+    "If a field is not in the text, leave it out."
+)
+
