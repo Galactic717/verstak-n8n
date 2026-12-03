@@ -97,3 +97,10 @@ def node(name, type_, version, pos, params, **extra):
 
 def table(name):
     return {"__rl": True, "value": TABLES[name], "mode": "list", "cachedResultName": name,
+            "cachedResultUrl": f"/projects/{PROJECT}/datatables/{TABLES[name]}"}
+
+
+COLUMN_TYPES = {"amount": "number", "approved_at": "dateTime", "at": "dateTime"}
+
+
+def columns(values: dict):
