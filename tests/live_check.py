@@ -245,3 +245,10 @@ def main():
         return "HTTP 404"
 
     if model_down:
+        @check("Failure", "With the model server down the run ends as failed")
+        def _():
+            body = wait_for(state["ua"])
+            assert body.get("status") == "failed" and body.get("error"), body
+            return f"failed: {body['error']}"
+        return
+
