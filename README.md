@@ -96,6 +96,11 @@ node --test tests/verify.test.mjs
 N8N_API_KEY=... N8N_VERSION=2.50.6 python tests/live_check.py --chaos
 ```
 
+## Found and fixed during testing
+
+- **Duplicate runs under load.** Eight parallel requests with one new key created three runs: n8n data tables have no
+  unique key, so all of them passed the lookup. Now each request saves its row and reads the rows for that key again;
+
 ## Run it yourself
 
 You need a self-hosted n8n (2.50 or newer) and any OpenAI-compatible model server.
