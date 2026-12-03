@@ -63,3 +63,8 @@ class WorkflowBuildTest(unittest.TestCase):
         self.assertEqual([t["node"] for t in approved[0]], ["Record the approved case"])
         self.assertEqual([t["node"] for t in approved[1]], ["Mark rejected"])
         checked = wf["connections"]["All key fields found?"]["main"]
+        self.assertEqual([t["node"] for t in checked[1]], ["Mark needs correction"])
+
+
+if __name__ == "__main__":
+    unittest.main()
