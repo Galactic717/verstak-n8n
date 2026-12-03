@@ -506,3 +506,7 @@ def build_api(register_id):
                "## GET /webhook/review-inbox\nReviewer page behind basic auth: runs waiting for approval, "
                "each with a link to its approval form.", 4),
         node("POST /invoice-intake", "n8n-nodes-base.webhook", 2.1, (0, 0), {
+            "httpMethod": "POST", "path": "invoice-intake", "authentication": "headerAuth",
+            "responseMode": "responseNode", "options": {}},
+            credentials=CREDS["intake"], webhookId=uid("invoice-intake")),
+        set_node("Read the request", (220, 0), [
