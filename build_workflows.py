@@ -212,3 +212,7 @@ const amount = found.amount === undefined || found.amount === null || found.amou
   ? null : (typeof found.amount === 'number' ? found.amount : parseAmount(found.amount));
 const amountsInText = (text.match(/\d+(?:[\s .,']\d{3})*(?:[.,]\d{1,2})?/g) ?? []).map(parseAmount);
 checks.amount = Number.isFinite(amount) && amountsInText.some((a) => Math.abs(a - amount) < 0.005);
+if (!checks.amount) problems.push(amount === null ? 'no amount' : `amount ${amount} is not in the text`);
+
+const rawCurrency = squash(found.currency);
+const currency = Object.keys(CURRENCIES).find((code) => code === rawCurrency
