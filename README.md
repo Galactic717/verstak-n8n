@@ -95,3 +95,6 @@ node --test tests/
 ## Run it yourself
 
 You need a self-hosted n8n (2.50 or newer) and any OpenAI-compatible model server.
+With llama.cpp, thinking is turned off through the model node's extra body: `{"chat_template_kwargs": {"enable_thinking": false}}`.
+
+1. Create three data tables:
