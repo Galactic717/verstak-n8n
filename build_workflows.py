@@ -181,3 +181,6 @@ def build_errors():
 
 
 # ---------------------------------------------------------------- processing
+VERIFY_JS = r"""// Why Code: amounts appear as "18 450,00", "1,250.50" or "18450" and currencies as "грн", "₴" or "UAH",
+// so every value is normalised before it is compared with the original text.
+const run = $('When intake starts a run').first().json;
