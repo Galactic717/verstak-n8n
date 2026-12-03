@@ -446,6 +446,8 @@ def build_register(process_id):
         sticky("Note: register", (-60, -260), (1840, 660),
                "## Shared step: register a run\nThe API and the form both call this sub-workflow. "
                "The text is hashed with SHA-256: a repeated key with the same text returns the existing run, "
+               "and the same key with different text is a conflict.\n\n"
+               "Data tables have no unique key, so two requests with the same new key can both get past the lookup. "
         node("When a channel registers a run", "n8n-nodes-base.executeWorkflowTrigger", 1.1, (0, 0), {
             "inputSource": "workflowInputs",
             "workflowInputs": {"values": [{"name": "channel", "type": "string"},
