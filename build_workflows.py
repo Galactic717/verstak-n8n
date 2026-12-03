@@ -353,3 +353,8 @@ def build_process():
                 "vendor": "={{ $('Check against the source').first().json.vendor }}",
                 "amount": "={{ $('Check against the source').first().json.amount }}",
                 "currency": "={{ $('Check against the source').first().json.currency }}",
+                "due_date": "={{ $('Check against the source').first().json.due_date }}",
+                "approved_at": "={{ $now.toISO() }}",
+                "reviewer_comment": f"={{{{ {decided}.Comment ?? '' }}}}",
+            })}),
+        run_update("Mark approved", (2100, -280), {
