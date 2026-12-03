@@ -26,3 +26,10 @@ TABLES = {
 }
 CREDS = {
     "llm": {"openAiApi": {"id": "oR17zCvrU8bp1JE6", "name": "Local Gemma 4 12B (llama.cpp)"}},
+    "intake": {"httpHeaderAuth": {"id": "0D4AG37hRaK6bPwb", "name": "Invoice intake key"}},
+    "reviewer": {"httpBasicAuth": {"id": "hklPFsoOqtgUKHAo", "name": "Reviewer inbox login"}},
+}
+MODEL = "gemma-4-12b-it-Q8_0"
+
+NAMES = {
+    "errors": "Invoice pipeline · error log",
