@@ -425,3 +425,7 @@ def build_register(process_id):
             "inputSource": "workflowInputs",
             "workflowInputs": {"values": [{"name": "channel", "type": "string"},
                                           {"name": "idempotency_key", "type": "string"},
+                                          {"name": "text", "type": "string"}]}}),
+        node("SHA-256 of the text", "n8n-nodes-base.crypto", 2, (220, 0), {
+            "action": "hash", "type": "SHA256", "value": "={{ $json.text }}",
+            "dataPropertyName": "fingerprint"}),
